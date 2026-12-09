@@ -16,7 +16,7 @@ from openpyxl.worksheet.datavalidation import DataValidation
 import os, sys
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HCAP=os.environ.get('HCAP_RESOURCE',os.path.join(ROOT,'private','HCAP_Prestatistical_Harmonization_Resource.xlsx'))
-OUT=sys.argv[1] if len(sys.argv)>1 else os.path.join(ROOT,'curation','COSMIC_Item_Mapping_Pilot_v0.3.xlsx')
+OUT=sys.argv[1] if len(sys.argv)>1 else os.path.join(ROOT,'curation','COSMIC_Item_Mapping_Pilot_v0.4.xlsx')
 wb0=openpyxl.load_workbook(HCAP,data_only=True)
 rows=list(wb0['Items'].iter_rows(values_only=True)); h=rows[0]
 hc=collections.defaultdict(lambda:{'lab':collections.Counter(),'dom':collections.Counter(),'studies':set()})
@@ -63,12 +63,24 @@ NEW={
  'c265':('MCG Complex Figure – delayed recall','Memory','Memory_episodic_delayed'),
  'c266':('MCG Complex Figure – recognition','Memory','Memory_recognition'),
  'c270':('CERAD-K constructional recognition','Memory','Memory_recognition'),
+ 'c271':('Free and Cued Selective Reminding Test – free recall, 3 learning trials','Memory','Memory_episodic_immediate'),
+ 'c272':('Free and Cued Selective Reminding Test – total recall (free + cued), 3 learning trials','Memory','Memory_episodic_immediate'),
+ 'c273':('Free and Cued Selective Reminding Test – delayed free recall','Memory','Memory_episodic_delayed'),
+ 'c274':('Free and Cued Selective Reminding Test – delayed total recall (free + cued)','Memory','Memory_episodic_delayed'),
+ 'c275':('Craft Story 21 – immediate recall, verbatim','Memory','Memory_episodic_immediate'),
+ 'c276':('Craft Story 21 – immediate recall, paraphrase','Memory','Memory_episodic_immediate'),
+ 'c277':('Craft Story 21 – delayed recall, verbatim','Memory','Memory_episodic_delayed'),
+ 'c278':('Craft Story 21 – delayed recall, paraphrase','Memory','Memory_episodic_delayed'),
+ 'c279':('Benson Complex Figure – delayed recall','Memory','Memory_episodic_delayed'),
  'c340':('Digit span total (forward + backward)','Executive','(not specified)'),
  'c341':('Frontal Assessment Battery total','Executive','(not specified)'),
  'c342':('Anomalous sentence repetition – correct','Executive','(not specified)'),
+ 'c343':('Number Span Forward (UDS3) – total correct','Executive','(not specified)'),
+ 'c344':('Number Span Backward (UDS3) – total correct','Executive','(not specified)'),
  'c420':('Months forward – time','Attention_speed','(not specified)'),
  'c421':('Months backward – time','Attention','(not specified)'),
  'c422':('Digit Symbol-Coding (WAIS-III)','Attention_speed','(not specified)'),
+ 'c423':('Digit Symbol (WAIS-R) – correct in 90 s','Attention_speed','(not specified)'),
  'c530':('Letter fluency – P (60 s)','Language_fluency','(not specified)'),
  'c531':('Letter fluency – S (60 s)','Language_fluency','(not specified)'),
  'c532':('Letter fluency – Greek alpha (60 s)','Language_fluency','(not specified)'),
@@ -88,6 +100,15 @@ NEW={
  'c546':('CSI-D definition – where medicines are bought','Language_fluency','(not specified)'),
  'c547':('Boston Naming Test – 30-item form','Language_fluency','(not specified)'),
  'c548':('Letter fluency – F, A, S total (COWAT)','Language_fluency','(not specified)'),
+ 'c549':('Boston Naming Test – spontaneous correct (EAS; form to confirm)','Language_fluency','(not specified)'),
+ 'c550':('Multilingual Naming Test (MINT) – spontaneous correct','Language_fluency','(not specified)'),
+ 'c551':('Semantic fluency – vegetables (60 s)','Language_fluency','(not specified)'),
+ 'c552':('Semantic fluency – fruits (60 s)','Language_fluency','(not specified)'),
+ 'c553':('Letter fluency – F (60 s)','Language_fluency','(not specified)'),
+ 'c554':('Letter fluency – L (60 s)','Language_fluency','(not specified)'),
+ 'c555':('Letter fluency – A (60 s)','Language_fluency','(not specified)'),
+ 'c556':('WAIS-R Information – raw score','Language_fluency','(not specified)'),
+ 'c557':('WAIS-R Vocabulary – score','Language_fluency','(not specified)'),
  'c620':('Clock drawing – 15-point scoring (MYHAT)','Visuospatial','(not specified)'),
  'c621':('Clock drawing – free draw (HELIAD scoring)','Visuospatial','(not specified)'),
  'c622':('Clock drawing – copy (HELIAD scoring)','Visuospatial','(not specified)'),
@@ -98,7 +119,10 @@ NEW={
  'c627':('MCG Complex Figure – copy','Visuospatial','(not specified)'),
  'c628':('Judgement of Line Orientation – 10-item abbreviated','Visuospatial','(not specified)'),
  'c629':('Block Design – WAIS-R','Visuospatial','(not specified)'),
+ 'c630':('Benson Complex Figure – copy (UDS3)','Visuospatial','(not specified)'),
  'c901':('MMSE total score (version-specific)','(not specified)','(not specified)'),
+ 'c902':('Blessed test total (version to confirm)','(not specified)','(not specified)'),
+ 'c903':('Montreal Cognitive Assessment (MoCA) total','(not specified)','(not specified)'),
 }
 def lab(code): return hlab(code) if code.startswith('u') else NEW[code][0]
 def dom(code): return hdom(code) if code.startswith('u') else NEW[code][1:]
@@ -202,6 +226,46 @@ add('c341',S,F,'K4FrontalAssessmentBatteryscore','0 18','FAB – multi-component
 add('c623',S,F,'K5_1sumofCLOX1','0 15','CLOX1 free-drawn clock (executive-weighted).',None,A,sim='u603 c620 c621',waves=W,level='Subtest')
 add('c624',S,F,'K5_2sumofCLOX2','0 15','CLOX2 copied clock.',None,A,sim='c622',waves=W,level='Subtest')
 
+# ---------------- EAS (Einstein Aging Study) ----------------
+# From the EAS data dictionary (COSMIC SharePoint, proj_1062/EAS, 'Data dictionary for combined EAS cognitive data main.xlsx', Dec 2026):
+# variable names and labels only. Test-level scores. The battery changed in 2017; Waves records which era each score comes from.
+F='EAScog_combined_main.xlsx (dictionary: Data dictionary for combined EAS cognitive data main.xlsx)'; S='EAS'
+W='Annual waves (long format; wave)'
+A='US English (Bronx, NY); in-person; participants English-speaking; DEMO14_Eng1stLang records whether English was the first language'
+PRE,POST,ALL=W+'; before 2017 only',W+'; from 2017',W+'; all waves (no era note in dictionary)'
+add('c556',S,F,'Infraw','TBC','WAIS-R Information: general-knowledge questions. Crystallised knowledge; no HCAP counterpart; domain contested (language vs not covered by HCAP domains) – Delphi item.',None,A,waves=PRE,level='Subtest')
+add('c557',S,F,'VIQ','TBC','WAIS-R Vocabulary. Variable name suggests a derived (scaled/IQ) score rather than raw – confirm. Domain contested – Delphi item.',None,A,waves=PRE,level='Subtest')
+add('c902',S,F,'blessd','TBC','Labelled "Blessed test score". Probably the Blessed Information-Memory-Concentration test (error score, higher = worse) – confirm version and direction. Multi-domain screening total.',None,A,waves=PRE,level='Total',sim='c901')
+add('c903',S,F,'MocaScore','0 30','MoCA total; check whether the one-point education adjustment was applied. Multi-domain screening total; no item scores held.',None,A,waves=POST,level='Total',sim='c901')
+add('c271',S,F,'FCSRFree','0 48','FCSRT: 16 items learned with category cues (controlled learning); free recall summed over 3 trials. EAS has used both picture and word versions – confirm which, by wave. No HCAP counterpart.',None,A,waves=ALL,level='Subtest',sim='u201 u202')
+add('c272',S,F,'FCSRTotal','0 48','FCSRT total recall (free + cued) over 3 trials. As c271.',None,A,waves=ALL,level='Subtest')
+add('c273',S,F,'DelFreeRecall','0 16','FCSRT delayed free recall (range 0–16 per dictionary). Delay length to confirm.',None,A,waves=ALL,level='Subtest',sim='u210 u211')
+add('c274',S,F,'DelTotRecal','0 16','FCSRT delayed total recall (free + cued). As c273.',None,A,waves=ALL,level='Subtest')
+add('c423',S,F,'DSym90','0 93','WAIS-R Digit Symbol, correct in 90 s (standard WAIS-R limit); a 120-s score (Dsym120) is also held. Same paradigm as MAS WAIS-III Digit Symbol-Coding (c422) but a different edition; HRS-HCAP SDMT (u402) reverses the response (symbol to digit).',None,A,waves=ALL,level='Subtest',sim='c422 u402',coding='Dsym120 = 120-s score, kept as an alternative.')
+add('c629',S,F,'Blockraw','0 51','WAIS-R Block Design – same edition as MAS (c629), so a proposed within-COSMIC link. MYHAT used WAIS-III (c625). Confirm whether time bonuses are included.',None,A,waves=ALL,level='Subtest',sim='c625')
+add('u501',S,F,'Animals60Sec','0 max','Animals, 60 s, English, as HRS-HCAP.',2,A,waves=ALL,level='Subtest')
+add('c551',S,F,'Vegetables60Sec','0 max','Vegetables, 60 s (UDS convention). Combined animals + vegetables (CATTotal) is derived and not mapped.',None,A,waves=ALL,level='Subtest',sim='u501')
+add('c552',S,F,'fruits','0 max','Fruits, 60 s.',None,A,waves=PRE,level='Subtest',sim='u501')
+add('u401',S,F,'TRAILA','time (s)','Standard Trail Making A in English, as HRS-HCAP. Errors held separately (Tr_A2). Check time cap and scoring of incompletes.',2,A,waves=ALL,level='Subtest')
+add('u303',S,F,'TRAILB','time (s)','Standard Trail Making B in English, as HRS-HCAP. Errors held separately (Tr_B2). Check time cap and scoring of incompletes.',2,A,waves=ALL,level='Subtest')
+add('c549',S,F,'Bostonfree','TBC','Boston Naming Test, spontaneous correct; free + semantic-cue total also held (BNTtotal). Number of items not stated – confirm, then recode to c534 (60-item) or c547 (30-item) if it matches.',None,A,waves=PRE,level='Subtest',sim='c534 c547 c535',coding='BNTtotal = free + semantic cue.')
+add('c550',S,F,'MintFree','0 32','MINT (UDS3), spontaneous correct; free + semantic-cue total also held (MintTotal). Dictionary says "collected pre-2017", which conflicts with MINT being part of the post-2017 battery – confirm.',None,A,waves=W+'; era to confirm',level='Subtest',sim='c549',coding='MintTotal = free + semantic cue.')
+add('c553',S,F,'FWords60Sec','0 max','Letter fluency F, 60 s. Language vs executive contested; HCAP precedent (HAALSI u714) = Language_fluency. F + S total (FStotal) is derived and not mapped.',None,A,waves=ALL,level='Subtest',sim='u714 c548')
+add('c531',S,F,'SWords60Sec','0 max','Letter fluency S, 60 s – same letter as MYHAT (c531), so a proposed within-COSMIC link.',None,A,waves=ALL,level='Subtest',sim='u714')
+add('c554',S,F,'LWords60Sec','0 max','Letter fluency L, 60 s.',None,A,waves=PRE,level='Subtest',sim='u714')
+add('c555',S,F,'Awords','0 max','Letter fluency A, 60 s. MAS F-A-S (c548) includes A; links if MAS letters are held separately.',None,A,waves=PRE,level='Subtest',sim='u714 c548')
+add('u309',S,F,'Dsfraw','TBC','Digit span forward, total correct. Edition (WAIS-R or WMS-R) to confirm. HCAP codes digit span as Executive – contested (attention).',-1,A,waves=PRE,level='Subtest')
+add('u310',S,F,'Dsbraw','TBC','Digit span backward, total correct. Edition to confirm. Forward + backward total (spnraw) is derived and not mapped.',-1,A,waves=PRE,level='Subtest')
+add('c343',S,F,'NumSpanCorF','0 14','UDS3 Number Span Forward – replaces Digit Span in the 2017 battery; different stimuli and administration, so not given the digit-span code.',None,A,waves=ALL,level='Subtest',sim='u309')
+add('c344',S,F,'NumSpanCorB','0 14','UDS3 Number Span Backward. Forward + backward total (NumSpansum) is derived and not mapped.',None,A,waves=ALL,level='Subtest',sim='u310')
+add('u203',S,F,'LMStoryAImm','0 25','WMS-R Logical Memory I, Story A, immediate – the same story as MYHAT (u203). Same edition question as MYHAT versus HRS-HCAP (WMS-IV Story B). No delayed recall held. A + B sum (LM, before 2017) is derived and not mapped.',1,A,waves=W+'; until 2023',level='Subtest')
+add('c275',S,F,'VerbatimI','0 44','Craft Story 21 (UDS3) immediate, verbatim units. Replaces Logical Memory in the UDS battery; no HCAP counterpart.',None,A,waves=POST,level='Subtest',sim='u203')
+add('c276',S,F,'ParaphraseI','0 25','Craft Story 21 immediate, paraphrase units.',None,A,waves=POST,level='Subtest',sim='u203')
+add('c277',S,F,'VerbatimD','0 44','Craft Story 21 delayed, verbatim units. Delay length to confirm.',None,A,waves=POST,level='Subtest',sim='u207')
+add('c278',S,F,'ParaphraseD','0 25','Craft Story 21 delayed, paraphrase units.',None,A,waves=POST,level='Subtest',sim='u207')
+add('c630',S,F,'BensonScoreI','0 17','ASSUMED copy trial: labelled "Benson Complex Figure Immediate Total Score"; in UDS3 the immediate score is the copy. Confirm with EAS – if it is an immediate drawing from memory, recode to a memory code. Delphi item.',None,A,waves=POST,level='Subtest',sim='u601 c627')
+add('c279',S,F,'BensonScoreD','0 17','Benson Complex Figure delayed drawing from memory. Delay length to confirm.',None,A,waves=POST,level='Subtest',sim='u212 c265')
+
 # ---------------- MAS (Sydney Memory and Ageing Study) ----------------
 # No data file yet: rows are drafted from the published baseline battery and must be checked against the data dictionary.
 F='No data file yet – battery from Sachdev et al. 2010, Int Psychogeriatr 22(8):1248–64, Table 1'; S='MAS'
@@ -283,9 +347,9 @@ def sheet(ws,headers,data,widths):
 # ReadMe
 rm=out.active; rm.title='ReadMe'
 txt=[
-('COSMIC Item-Level Cognitive Mapping – pilot cohorts (v0.3, 23 Nov 2026)',True),
-('Purpose: pre-statistical harmonisation of cognitive items for five COSMIC pilot cohorts – MYHAT (USA), MAS (Australia), KLOSCAD (South Korea), HELIAD (Greece) and SPAH (Brazil) – following the HCAP Prestatistical Harmonization Resource (Jones et al.).',False),
-('Pilot cohorts revised 23 Nov 2026: Sydney MAS added; MYNAH and Uganda moved to the first expansion batch. MAS rows are drafted from the published baseline battery (Sachdev et al., 2010) and will be checked against the MAS data dictionary when access is approved.',False),
+('COSMIC Item-Level Cognitive Mapping – pilot cohorts (v0.4, 10 Dec 2026)',True),
+('Purpose: pre-statistical harmonisation of cognitive items for COSMIC cohorts, following the HCAP Prestatistical Harmonization Resource (Jones et al.). Delphi pilot cohorts (from 10 Dec 2026): EAS (USA), SPAH (Brazil) and KLOSCAD (South Korea). Also curated for the first extension: MYHAT (USA), MAS (Australia) and HELIAD (Greece).',False),
+('v0.4 (10 Dec 2026): EAS added from its data dictionary; it replaces MYHAT as a Delphi pilot cohort. v0.3 (23 Nov 2026): Sydney MAS added; MYNAH and Uganda moved to the first expansion batch. MAS rows are drafted from the published baseline battery (Sachdev et al., 2010) and will be checked against the MAS data dictionary when access is approved.',False),
 ('',False),
 ('How this sheet follows the HCAP curation system',True),
 ('• Items tab mirrors HCAP\'s Items tab columns (item, item_label, study, domain, subdomain, curator, source_file, source_item, code1, code2, possible_range, coding_notes, notes_comparability, Linking Confidence, similar_items) plus COSMIC columns at the right.',False),
@@ -297,7 +361,7 @@ txt=[
 ('• No copyrighted item content (word lists, story text) is recorded – HCAP rule.',False),
 ('',False),
 ('Scope decisions (agreed 4 Nov 2026)',True),
-('• Primary scores only for test-level cohorts (KLOSCAD, HELIAD, and MAS until its data are seen): process scores (intrusions, perseverations, clustering), cohort z-scores and derived domain scores are listed on the Excluded tab.',False),
+('• Primary scores only for test-level cohorts (EAS, KLOSCAD, HELIAD, and MAS until its data are seen): process scores (intrusions, perseverations, clustering), cohort z-scores and derived domain scores are listed on the Excluded tab.',False),
 ('• Item level used where the data allow (MYHAT, SPAH); test totals elsewhere. Level column records which.',False),
 ('• Source variables were identified from variable names/labels in the cohort files held by COSMIC; no data values were used. On 13 Nov 2026 every source variable was re-checked against the file headers (see the Source verified column and the Changelog tab). Entries marked TBC / INFERRED still need the study team. MAS entries are marked NO DATA YET.',False),
 ('',False),
@@ -321,6 +385,7 @@ def prio(r):
 def ver(r):
     s=r['source_item']
     if s.startswith('NO DATA YET'): return 'Not yet – no data file (from cohort paper)'
+    if r['study']=='EAS': return 'Yes – in data dictionary (file header not yet checked)'
     if 'NOT IN FILE' in s: return 'No – variable not in file'
     if s.startswith('TBC'): return 'No – variable not identified'
     if 'INFERRED' in r['notes_comparability']: return 'Variable exists; meaning inferred'
@@ -330,7 +395,7 @@ DIG={'Orientation':'1','Memory':'2','Executive':'3','Attention':'4','Attention_s
 for c,(l,d,sd) in NEW.items(): assert c[1]==DIG[d],(c,d)
 for r in R:
     if r['item'].startswith('u'): assert r['item'] in hc and hc[r['item']]['lab'],r['item']
-order={'MYHAT':0,'MAS':1,'KLOSCAD':2,'HELIAD':3,'SPAH':4}
+order={'EAS':0,'SPAH':1,'KLOSCAD':2,'MYHAT':3,'MAS':4,'HELIAD':5}
 R.sort(key=lambda r:(order[r['study']],r['item']))
 data=[[r['item'],r['item_label'],r['study'],r['domain'],r['subdomain'],r['curator'],r['source_file'],r['source_item'],'', '',r['code2'],r['possible_range'],r['coding_notes'],r['notes_comparability'],
        r['conf'],r['similar_items'],'',r['hcap_studies'],r['status'],r['admin'],r['waves'],r['level'],prio(r),ver(r)] for r in R]
@@ -343,7 +408,7 @@ for row in ws.iter_rows(min_row=2):
     if row[0].value.startswith('u'): row[0].font=Font(bold=True,color='1F4E78')
 
 # Coverage
-studies=['MYHAT','MAS','KLOSCAD','HELIAD','SPAH']
+studies=['EAS','SPAH','KLOSCAD','MYHAT','MAS','HELIAD']
 codes=sorted({r['item'] for r in R},key=lambda c:(c[1],c))
 cov=out.create_sheet('Coverage')
 hdr=['item','item_label','domain','HCAP code?','HRS-HCAP conf (max)']+studies+['n cohorts']
@@ -373,6 +438,7 @@ sheet(reg,['item','label','domain','subdomain','origin','COSMIC pilot cohorts','
 # Studies
 st=out.create_sheet('Studies')
 sheet(st,['study','Title','Country','Battery / instruments mapped','Level of data','Files used','Notes'],[
+ ['EAS','Einstein Aging Study','USA','WAIS-R Information, Vocabulary, Digit Symbol, Block Design; Blessed; FCSRT; Trail Making A/B; Boston Naming; digit span (to 2016); MoCA, Craft Story 21, Benson Complex Figure, Number Span, MINT (from 2017); category (animals, vegetables, fruits) and letter (F, S, L, A) fluency; WMS-R Logical Memory Story A immediate','Subtest/total','EAScog_combined_main.xlsx; Data dictionary for combined EAS cognitive data main.xlsx','Pilot cohort from 10 Dec 2026 (replaces MYHAT in the Delphi). Battery changed in 2017. Bronx, NY; English-speaking, racially diverse sample. Not yet checked against the HCAP resource for further codes.'],
  ['MYHAT','Monongahela-Youghiogheny Healthy Aging Team','USA','MMSE (items), WMS-R Logical Memory (lines), Fuld OME, Face-Name, WMS-R Visual Reproduction, TMT A/B, Digit span forward, animal + P/S fluency, Boston Naming, IU Token Test, Block Design, Benton VFD, clock (15-pt), RMET','Item','COSMIC_CogHarmo_MYHAT.csv; MYHAT_CogHarmonization_DataDictionary.xlsx','Supplied for cognitive harmonisation'],
  ['HELIAD','Hellenic Longitudinal Investigation of Aging and Diet','Greece','MMSE total, Greek VLT, MCG Complex Figure, JLO, TMT A/B, semantic (objects) + phonemic (alpha) fluency, naming, repetition, comprehension, anomalous sentences, months F/B, clock','Subtest/total','HELIAD A_total_GBD.sav; HELIAD B_total_GBD.sav','Supplied for GBD project; protocol HELIAD_protocol_eng.doc in folder. ALBION (same group/battery) is a candidate addition.'],
  ['MAS','Sydney Memory and Ageing Study','Australia','MMSE, Digit Symbol-Coding, TMT A/B, WMS-III Logical Memory Story A, RAVLT, Benton Visual Retention (recognition), BNT-30, animal and F-A-S fluency, Block Design (WAIS-R); TICS by telephone between waves; NART and Grooved Pegboard not mapped','Not yet known','None yet – battery from Sachdev et al. 2010, Int Psychogeriatr 22(8):1248–64','Data access pending. CHeBA cohort; participants aged 70–90 at entry, English-speaking.'],
@@ -402,6 +468,10 @@ sheet(ex,['study','variables','reason'],[
  ['KLOSCAD','CDR SumofboxesofCDR DAD*','Clinical/functional ratings'],
  ['SPAH','cogscore immed orientti orientsp objname mem langexpr langcomp language orientat dfscore cogcase dfcase imp* infmem* relscore trialno name(registration) and informant items','CSI-D derived subscales, algorithm outputs, informant interview'],
  ['MAS','National Adult Reading Test (NART)','Estimate of premorbid ability, not a current cognitive domain – keep as a covariate'],
+ ['EAS','Tr_A2 Tr_B2; Dsym120','Process / alternative scores (Trail Making errors; 120-s Digit Symbol score – noted on c423)'],
+ ['EAS','CATTotal FStotal spnraw NumSpansum LM; BNTtotal MintTotal FCSR totals noted on their rows','Derived sums of mapped scores (cued totals are noted on the free-recall rows; FCSRT totals are mapped separately)'],
+ ['EAS','CDR GDSScore FinalPrimaryDiag','Clinical ratings, depression screen and diagnosis – not cognitive indicators'],
+ ['EAS','AgeAtWave female Ethnic Educyrs DEMO14_Eng1stLang','Demographics – keep as covariates (DEMO14_Eng1stLang for DIF by first language)'],
  ['MAS','Grooved Pegboard','Fine motor speed, outside HCAP domains'],
 ],[14,80,60])
 
@@ -425,6 +495,11 @@ sheet(oq,['#','study','question','why it matters','owner'],[
  [15,'MAS','Which TICS version was used by telephone, and are item scores held?','u502, u504, u701','MAS team'],
  [16,'MAS','Which tests were added or dropped in later waves?','The paper describes wave 1 only','MAS team'],
  [17,'All','Should ALBION (same battery as HELIAD) be added?','More Greek data; same codes',''],
+ [18,'EAS','Is BensonScoreI the copy trial or an immediate drawing from memory?','c630 (visuospatial) vs a memory code','EAS team'],
+ [19,'EAS','Which waves used the MINT? The dictionary says pre-2017, but the MINT belongs to the 2017 battery.','c550 waves','EAS team'],
+ [20,'EAS','FCSRT picture or word version, by wave; delay length.','c271–c274; possible version effect','EAS team'],
+ [21,'EAS','Boston Naming Test form (number of items); Digit Span edition; Blessed version and scoring direction; is VIQ raw or scaled?','c549 recode to c534/c547; u309/u310; c902; c557','EAS team'],
+ [22,'EAS','Check the HCAP resource for codes for the FCSRT, Craft Story, Number Span, MoCA, Blessed and WAIS-R Information/Vocabulary before treating them as COSMIC-new.','Avoid creating c-codes where an HCAP code exists','JL'],
 ],[5,16,70,40,12])
 
 cl=out.create_sheet('Changelog')
@@ -442,6 +517,8 @@ sheet(cl,['version','date','change'],[
  ['v0.3','23 Nov 2026','ADD MAS: 16 rows drafted from the published baseline battery (Sachdev et al. 2010); marked NO DATA YET until the data dictionary is available.'],
  ['v0.3','23 Nov 2026','ADD codes c257–c259 (RAVLT), c267 (Benton recognition), c422 (Digit Symbol-Coding), c547 (BNT-30), c548 (F-A-S fluency), c629 (Block Design WAIS-R). REMOVE c121 (MYNAH only).'],
  ['v0.3','23 Nov 2026','UPDATE SPAH notes that referred to MYNAH and Uganda.'],
+ ['v0.4','10 Dec 2026','ADD EAS (Einstein Aging Study): 32 rows from the EAS data dictionary (test-level; battery change in 2017 recorded in Waves). EAS joins SPAH and KLOSCAD as a Delphi pilot cohort; MYHAT, MAS and HELIAD stay in the workbook for the first extension.'],
+ ['v0.4','10 Dec 2026','ADD codes c271–c279 (FCSRT, Craft Story 21, Benson delayed), c343–c344 (Number Span), c423 (Digit Symbol WAIS-R), c549–c557 (BNT form TBC, MINT, vegetable/fruit and F/L/A fluency, WAIS-R Information and Vocabulary), c630 (Benson copy, assumed), c902 (Blessed), c903 (MoCA). EAS reuses u203, u303, u309, u310, u401, u501 and shares c531 (MYHAT) and c629 (MAS).'],
 ],[8,14,120])
 out._sheets=[out[n] for n in ['ReadMe','Items','Coverage','Code_registry','Studies','Domains_and_subdomains','Excluded','Open_questions','Changelog']]
 out.save(OUT)
