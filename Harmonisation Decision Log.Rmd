@@ -2,7 +2,7 @@
 title: "COSMIC Cognitive Harmonisation"
 subtitle: "Methodological decision log"
 author: "James Lian, CHeBA, UNSW Sydney"
-date: "Started 3 Sep 2026 · last updated 24 Nov 2026"
+date: "Started 3 Sep 2026 · last updated 10 Dec 2026"
 output:
   html_document:
     toc: true
@@ -47,7 +47,7 @@ td, th { vertical-align: top; }
 This is the dated record of how the COSMIC cognitive harmonisation project decided to do what it is doing: each decision, the reason for it, and what it replaced. It is updated whenever a decision is made or reversed.
 
 <div class="now">
-**Where we are (24 Nov 2026).** This stage is a feasibility study of a new approach. Five pilot cohorts (MYHAT, Sydney MAS, KLOSCAD, HELIAD, SPAH) have been selected against stated criteria and curated at item level. A two-round Delphi will classify each cohort's tests into the five HCAP domains; deciding which items link cohorts is a separate step. HRS-HCAP is the reference for the common scale. An ethics application, which will also cover a comparison of AI and expert classification, is planned before Christmas.
+**Where we are (10 Dec 2026).** This stage is a feasibility study with two equal aims. An expert panel will classify every scored cognitive task in three pilot cohorts (EAS, SPAH, KLOSCAD) into the five HCAP domains, and the same task descriptions will be given to an AI model to test whether AI could take on the first pass when mapping is extended across COSMIC. The Round 1 questionnaire (58 cards) is built for REDCap, protocol v0.3 is drafted, and the ethics application is drafted for submission before Christmas. Deciding which items link cohorts is a separate, later step. HRS-HCAP is the reference for the common scale.
 </div>
 
 <p class="key">
@@ -58,7 +58,7 @@ This is the dated record of how the COSMIC cognitive harmonisation project decid
 <span class="st superseded">Superseded</span> replaced by a later decision
 </p>
 
-Companion documents: `documentation/harmonisation_strategy.md` (the strategy and its evidence), `documentation/delphi_protocol.md` (the Delphi in detail) and `documentation/item_mapping_conventions.md` (how items are coded).
+Companion documents: `documentation/harmonisation_strategy.md` (the strategy and its evidence), `documentation/delphi_protocol.md` (the study protocol, v0.3), `documentation/item_mapping_conventions.md` (how items are coded), `delphi/` (the Round 1 questionnaire) and `ethics/` (the draft ethics application).
 
 ---
 
@@ -114,14 +114,31 @@ The strategy changed several times between September and November 2026. Each cha
 <span class="why">The pilot is to be presented as a feasibility study of a new approach. The choice of cohorts needed an explicit rationale, with Europe and Oceania, different languages and good coverage of the HCAP domains. Which cohorts are included will not depend on whether their investigators join the panel. Every panellist will rate every test.</span>
 </div>
 
-<div class="tl current">
+<div class="tl">
 <span class="when">23 Nov 2026</span> · <span class="what">Pilot cohorts selected against stated criteria</span><br>
 <span class="why">Purposive, maximum-variation selection. Eligible cohorts have item- or subtest-level data, cover at least four of the five HCAP domains, and share at least three candidate linking items. Selected: MYHAT (USA), Sydney MAS (Australia), KLOSCAD (South Korea), HELIAD (Greece) and SPAH (Brazil). MYNAH and Uganda move to the first expansion batch.</span>
 </div>
 
-<div class="tl current">
+<div class="tl">
 <span class="when">24 Nov 2026</span> · <span class="what">Delphi narrowed to domain classification; HRS-HCAP as reference; AI comparison planned</span><br>
 <span class="why">Panel experts cannot judge linking unless they hold the data, so the Delphi asks only which HCAP domain each test measures, with confidence and any second domain, over two rounds without discussion. Linking is decided separately. HRS-HCAP sets the common scale. Comparing AI classification with the expert panel is planned as a contribution to the field, subject to ethics approval.</span>
+</div>
+
+<div class="tl">
+<span class="when">27 to 30 Nov 2026</span> · <span class="what">One feasibility study with equal aims: expert mapping and an AI first pass; three cohorts</span><br>
+<span class="why">A draft that made the AI comparison the main study would have rated a sample of 48 cases and produced no mapping for any cohort. Instead, the panel rates every task in the pilot cohorts, and the AI is tested on the same cards as a test of whether mapping can scale to about 70 cohorts. The AI aim is named in the title. The pilot was cut to three cohorts to keep each panellist's commitment to about three hours.</span><br>
+<em>Kept from the draft:</em> evidence cards, the composite and insufficient-information options, the HCAP lookup baseline. <em>Dropped:</em> sampling of cases and a planned reviewer-workflow experiment.
+</div>
+
+<div class="tl">
+<span class="when">7 Dec 2026</span> · <span class="what">Meeting with Susanne: ethics now, recruitment through cohorts, model comparison</span><br>
+<span class="why">Submit a UNSW ethics application as soon as possible, modelled on Adam Bentvelzen's Delphi application. Recruit panellists through cohort PIs and data managers. Offer co-authorship, and payment if grant funding allows. Compare AI models and reasoning-effort settings as a sub-aim. EAS data are now available and its PI is responsive. The AI receives exactly the same card text as the panel.</span>
+</div>
+
+<div class="tl current">
+<span class="when">10 Dec 2026</span> · <span class="what">EAS replaces MYHAT; Round 1 questionnaire built</span><br>
+<span class="why">EAS gives fewer but more informative cards than MYHAT, whose cards were mostly MMSE items. Its 2017 battery change replaced tests with others of the same type, which anticipates linking. Its later tests are the US Alzheimer's centres' standard battery, and its team is responsive. Pilot: EAS, SPAH, KLOSCAD (58 cards). The Round 1 questionnaire, protocol v0.3 and ethics drafts were completed.</span><br>
+<em>Costs accepted:</em> EAS cards are built from scratch, EAS has no standalone orientation task, and its tests are not yet coded against the HCAP resource.
 </div>
 
 </div>
@@ -136,14 +153,14 @@ The strategy changed several times between September and November 2026. Each cha
 |:--|:--|:-:|
 | 1. Inventory | List cognitive variables in each cohort's files (names and labels only) | <span class="st done">Done for pilot</span> |
 | 2. Item-level curation | One row per item per cohort in HCAP's layout; proposed links flagged | <span class="st done">Draft v0.3</span> |
-| 3. Delphi: domain classification | Panel assigns each test to an HCAP domain; two rounds | <span class="st proposed">In preparation</span> |
+| 3. Delphi: domain classification, and AI comparison | Panel assigns each test to an HCAP domain over two rounds; an AI model rates the same cards | <span class="st proposed">Round 1 built; ethics drafted</span> |
 | 4. Linking decisions and cohort check | Project team proposes links from HCAP precedents; cohorts confirm test descriptions | <span class="st open">Not started</span> |
 | 5. Linkage map | Check the cohorts can be connected, per domain | <span class="st open">Not started</span> |
 | 6. Co-calibration | Factor / IRT models with linking items held equal | <span class="st open">Not started</span> |
 | 7. Bias testing and validation | Targeted tests on tentative links | <span class="st open">Not started</span> |
 | 8. Scale up | Add cohorts in batches | <span class="st open">Not started</span> |
 
-**Pilot cohorts** (selected 23 Nov 2026): MYHAT (USA), Sydney MAS (Australia), KLOSCAD (South Korea), HELIAD (Greece), SPAH (Brazil).
+**Pilot cohorts** (revised 30 Nov and 10 Dec 2026): EAS (USA), SPAH (Brazil), KLOSCAD (South Korea). HELIAD supplies development cards. HELIAD, MYHAT and Sydney MAS form the first extension, followed by MYNAH and Uganda.
 
 **Selection criteria.** Purposive, maximum-variation sampling for a feasibility study.
 
@@ -152,13 +169,13 @@ The strategy changed several times between September and November 2026. Each cha
 
 | Cohort | Country, language | Battery | What it tests |
 |:--|:--|:--|:--|
-| MYHAT | USA, English | Full neuropsychological | Closest to HRS-HCAP; the hub that links the others |
-| Sydney MAS | Australia, English | Full neuropsychological | Best case with MYHAT: same language, different continent |
-| KLOSCAD | South Korea, Korean | CERAD | Non-Latin script; standardised battery; bridge to Korea's HCAP study |
-| HELIAD | Greece, Greek | Full neuropsychological | Greek alphabet; many participants with little schooling |
-| SPAH | Brazil, Portuguese | 10/66 screening | Low literacy; screening-only battery typical of LMIC cohorts |
+| EAS | USA (Bronx), English | Full neuropsychological; battery changed in 2017 | Racially diverse US sample; many tasks where experts may disagree; same-domain test replacements; battery shared with US Alzheimer's centres |
+| SPAH | Brazil, Portuguese | 10/66 screening | Low literacy; screening-only battery typical of LMIC cohorts; protocol shared with MYNAH |
+| KLOSCAD | South Korea, Korean | CERAD-K | Non-Latin script; standardised battery; bridge to Korea's HCAP study |
 
-*Limitations:* no African or South Asian cohort met the domain criterion (MYNAH and Uganda are in the first expansion batch); data access shaped eligibility; two cohorts are English-speaking; HELIAD and KLOSCAD link mainly through Trail Making and the MMSE total. MAS is included subject to data access; CLAS (China) is the substitute if access is delayed.
+EAS meets the 23 Nov criteria: subtest-level data, four of the five domains (orientation appears only within screening totals), and several candidate linking items (Trail Making, animal fluency, Logical Memory, digit span).
+
+*Limitations:* with three cohorts there is no European, African, South Asian or Oceanian cohort in this round (HELIAD, MAS, MYNAH and Uganda follow); orientation items come only from SPAH; EAS is not yet in the mapping workbook or coded against HCAP.
 
 ## Principles
 
@@ -188,24 +205,26 @@ Workbook: `curation/COSMIC_Item_Mapping_Pilot_v0.3.xlsx`.
 
 | # | Question | Response | Feeds |
 |:-:|:--|:--|:--|
-| 1 | Which HCAP domain does this test mainly measure? | Orientation; memory; executive function / attention; language / fluency; visuospatial; cannot assign | Which domain factor the item loads on |
-| 2 | How confident are you? | 3-point scale | Weight given to borderline decisions |
-| 3 | Does it also measure a second domain? | One of the five domains, or none | Items measuring several domains are used for global cognition only |
+| 1 | Which domain does this score mainly reflect? | Orientation; memory; executive function and attention; language and fluency; visuospatial function; multidomain composite; insufficient information | Which domain factor the item loads on |
+| 2 | Does it also reflect another domain substantially? | One of the five domains, or none | Items measuring several domains are used for global cognition only |
+| 3 | How confident are you? | Low, moderate, high | Weight given to borderline decisions |
+| 4 | Brief reason (optional) | Free text | Round 2 feedback; the evidence-fidelity check |
+| 5 | What missing information could change the decision? (after “insufficient information” or low confidence) | Free text | Questions for cohort teams |
 
 - A context section opens the questionnaire: HCAP, its five domains, and what the panel is for.
 - Panellists are asked not to use AI tools when answering.
 - Two rounds, no discussion. Round 2 shows each panellist the group's answers beside their own.
-- Every panellist rates every test.
+- Every panellist rates every card (58 in Round 1). Study blocks are shown in one of two orders.
 
-**Panel.** A diverse panel of neuropsychologists, psychometricians and people who know the cohorts. Investigators of the five pilot cohorts are invited through COSMIC; if they decline, the pilot proceeds without them. Project team members do not rate. Candidates are not listed here until they have been invited.
+**Panel.** Six to seven experts invited (neuropsychology, psychometrics, cross-cultural assessment), aiming for at least five to complete both rounds. Cohort PIs and data managers are asked to suggest names rather than forward the invitation. Panellists are offered group authorship, and an honorarium if NIH-funded grant money is confirmed (through an ethics modification). Project team members do not rate. Candidates are not listed here until they have been invited.
 
-**Consensus rule** <span class="st proposed">Proposed</span>: 75% agreement on the main domain. Items without consensus after Round 2 are used for global cognition only.
+**Consensus rule** <span class="st proposed">Proposed</span>: at least 80% of responding panellists choose the same main decision, with at least four matching votes. Items without consensus after Round 2 are used for global cognition only.
 
 **Linking decisions** are made separately by the project team, using HCAP's precedents in the mapping workbook and the cohorts' confirmation of how tests were given.
 
-**AI comparison** <span class="st proposed">Proposed</span>: an approved AI tool classifies the same test descriptions, with the method fixed in advance, and its classifications are compared with the panel's consensus and with HCAP's existing classifications. Requires a new ethics application.
+**AI comparison** <span class="st decided">Decided</span> (co-primary aim): an approved AI tool (UNSW ChatGPT Edu or an approved API) classifies exactly the same cards, with the prompt fixed in advance. Its decisions are compared with the consensus, with each panellist's agreement with the rest of the panel, and with HCAP's existing classifications. A prespecified triage rule estimates the expert hours AI could save across about 70 cohorts. Sub-aim 2a compares models and reasoning-effort settings.
 
-Full protocol: `documentation/delphi_protocol.md` (to be revised to match these decisions).
+Full protocol: `documentation/delphi_protocol.md` (v0.3, 10 Dec 2026). Questionnaire: `delphi/`. Ethics drafts: `ethics/`.
 
 ## Statistical plan
 
@@ -232,7 +251,7 @@ Dates marked "approx." come from notes made after the event and should be correc
 | 7 Sep 2026 | Use HCAP's cognitive domains as the framework, with HRS-HCAP as the first reference | Gives a common target used by an established international programme | <span class="st decided">Decided</span> |
 | 7 Sep 2026 | Use a modified Delphi to classify tests | Makes expert judgement explicit and documented | <span class="st decided">Decided</span> (design revised 15 Nov) |
 | 14 Sep 2026 | Treat domain classification and linking suitability as separate questions | A test can measure a domain without being comparable enough to link cohorts | <span class="st decided">Decided</span> |
-| 14 Sep 2026 | 75% agreement as the consensus threshold | A prespecified criterion; the most common in published Delphi studies | <span class="st proposed">Proposed</span> |
+| 14 Sep 2026 | 75% agreement as the consensus threshold | A prespecified criterion; the most common in published Delphi studies | <span class="st superseded">Superseded</span> 30 Nov (80% with at least four votes, proposed) |
 | Sep 2026 | Experts rate every test against all five domains on a 1 to 5 scale, then name a primary domain | Avoids forcing a single domain | <span class="st superseded">Superseded</span> 15 Nov |
 | Oct 2026 (approx.) | Curate at item level before any modelling | Advice from HCAP: choosing linking items is the hard part and needs item-level detail | <span class="st decided">Decided</span> |
 | Oct 2026 (approx.) | Adopt HCAP's curation layout and linking-confidence codes | Reuses a tested structure and keeps our work mergeable with HCAP's | <span class="st decided">Decided</span> |
@@ -269,16 +288,33 @@ Dates marked "approx." come from notes made after the event and should be correc
 | 19 Nov 2026 | Add a context section to the questionnaire on HCAP, its domains and the aim | Panellists need the framework to answer consistently | <span class="st decided">Decided</span> |
 | 19 Nov 2026 | Run an expert panel rather than a formal Delphi, to avoid needing ethics approval | Lower burden | <span class="st superseded">Superseded</span> 24 Nov (ethics to be sought) |
 | 23 Nov 2026 | Selection criteria: purposive, maximum-variation sampling; eligibility = data at item or subtest level, at least four of five HCAP domains, at least three candidate linking items | A stated, defensible rationale for a feasibility study | <span class="st decided">Decided</span> |
-| 23 Nov 2026 | Pilot cohorts: MYHAT, Sydney MAS, KLOSCAD, HELIAD, SPAH. MYNAH and Uganda move to the first expansion batch. CLAS substitutes for MAS if access is delayed | Five continents, four languages, two non-Latin scripts, a low-literacy setting, three battery types, connected by shared items | <span class="st decided">Decided</span> (MAS subject to data access) |
+| 23 Nov 2026 | Pilot cohorts: MYHAT, Sydney MAS, KLOSCAD, HELIAD, SPAH. MYNAH and Uganda move to the first expansion batch. CLAS substitutes for MAS if access is delayed | Five continents, four languages, two non-Latin scripts, a low-literacy setting, three battery types, connected by shared items | <span class="st superseded">Superseded</span> 30 Nov and 10 Dec |
 | 23 Nov 2026 | Item mapping v0.3 built for the five cohorts; MAS drafted from its published battery | Curation follows the new selection | <span class="st done">Done</span> |
 | 24 Nov 2026 | HRS-HCAP is the reference cohort for the common scale | Makes COSMIC scores comparable with HCAP's published results | <span class="st decided">Decided</span> |
 | 24 Nov 2026 | The Delphi classifies tests into the five HCAP domains only; linking confidence is not asked of the panel | Experts cannot judge linking without knowing the cohort's data | <span class="st decided">Decided</span> |
 | 24 Nov 2026 | Questions: main HCAP domain (five options plus cannot assign); confidence on a 3-point scale; second domain | Keeps the task clear and quick | <span class="st decided">Decided</span> |
 | 24 Nov 2026 | Two rounds, no discussion | Standard Delphi; avoids group pressure | <span class="st decided">Decided</span> |
 | 24 Nov 2026 | Linking decisions stay separate from the Delphi | Linking needs knowledge of each cohort's data and HCAP precedent | <span class="st decided">Decided</span> |
-| 24 Nov 2026 | Compare AI classification with the expert Delphi as a contribution to the field; panellists asked not to use AI; an approved AI tool used | Tests whether classification can be scaled to many cohorts | <span class="st proposed">Proposed</span> |
+| 24 Nov 2026 | Compare AI classification with the expert Delphi as a contribution to the field; panellists asked not to use AI; an approved AI tool used | Tests whether classification can be scaled to many cohorts | <span class="st decided">Decided</span> 30 Nov (co-primary aim) |
 | 24 Nov 2026 | Submit a new ethics application covering the Delphi and the AI comparison before Christmas | Required for both | <span class="st decided">Decided</span> |
 | 24 Nov 2026 | Seek advice from the Head of School, Computer Science, on AI tools for harmonisation and on the statistical stage | Expertise outside the team | <span class="st decided">Decided</span> |
+| 27 Nov 2026 | Draft protocol making the AI comparison the main study, rating a sample of 48 cases | Considered after the 24 Nov meeting | <span class="st superseded">Superseded</span> 30 Nov |
+| 30 Nov 2026 | One feasibility study with two equal aims: expert consensus mapping and evaluation of an AI first pass; the AI aim named in the title | The AI test answers how mapping could scale across COSMIC, while the panel still produces a mapping | <span class="st decided">Decided</span> |
+| 30 Nov 2026 | Reduce the pilot to three cohorts | Keeps each panellist's commitment to about three hours | <span class="st decided">Decided</span> |
+| 30 Nov 2026 | The panel rates every task in the pilot cohorts, not a sample | Gives the actual mapping and a realistic mix of easy and hard cases | <span class="st decided">Decided</span> |
+| 30 Nov 2026 | Add “multidomain composite” and “insufficient information” options and a missing-information question | Screening totals and poorly documented tasks need honest answers | <span class="st decided">Decided</span> |
+| 30 Nov 2026 | Interpret AI agreement against each panellist's agreement with the rest of the panel | Agreement figures mean little without a human comparison | <span class="st proposed">Proposed</span> |
+| 30 Nov 2026 | Prespecified AI triage rule; projection of expert hours to about 70 cohorts; progression criteria for scaling up | Turns the AI comparison into a decision about the next batch | <span class="st proposed">Proposed</span> |
+| 30 Nov 2026 | Drop the planned reviewer-workflow experiment | Two reviewers cannot support conclusions, and it adds work | <span class="st decided">Decided</span> |
+| 7 Dec 2026 | Submit a UNSW ethics application before Christmas, modelled on Adam Bentvelzen's Delphi application; CI A/Prof Susanne Röhr, co-investigator Dr James Lian | Needed for the Delphi and the AI comparison | <span class="st decided">Decided</span> |
+| 7 Dec 2026 | Recruit through cohort PIs and data managers, who suggest names rather than forward invitations | Avoids pressure on colleagues | <span class="st decided">Decided</span> |
+| 7 Dec 2026 | Offer group authorship; add an honorarium through an ethics modification if NIH-funded grant money is confirmed | Recognises panellists' time | <span class="st decided">Decided</span> |
+| 7 Dec 2026 | Sub-aim: compare AI models and reasoning-effort settings | Raised in the meeting with Susanne | <span class="st decided">Decided</span> |
+| 7 Dec 2026 | The AI receives exactly the same card text as the panel; no background papers in the primary comparison | Unequal information would confound the comparison, and papers may state earlier domain decisions | <span class="st decided">Decided</span> |
+| 7 Dec 2026 | Keep MYHAT as the US cohort | Already curated | <span class="st superseded">Superseded</span> 10 Dec |
+| 10 Dec 2026 | EAS replaces MYHAT; pilot cohorts EAS, SPAH, KLOSCAD; HELIAD for development; HELIAD, MYHAT and MAS in the first extension | More informative cards, same-domain battery changes, battery shared across US centres, responsive team | <span class="st decided">Decided</span> |
+| 10 Dec 2026 | Round 1 questionnaire for REDCap: 58 cards, one per page, two block orders, participant-list invitations | Ready for testing and for the ethics submission | <span class="st done">Done</span> |
+| 10 Dec 2026 | Study protocol v0.3 and ethics drafts (project description, PISCF, emails) | Ethics submission before Christmas | <span class="st done">Done</span> (drafts) |
 
 ---
 
@@ -286,13 +322,16 @@ Dates marked "approx." come from notes made after the event and should be correc
 
 **Before Round 1 of the Delphi**
 
-- Agree the consensus threshold (proposed 75%).
-- Confirm the panel's size and composition.
-- Submit the ethics application before Christmas.
-- Fix the AI comparison method: tool, prompt and number of runs.
-- What panellists are offered (authorship or acknowledgement).
-- Whether to register the protocol before Round 1.
-- MAS data access; otherwise substitute CLAS.
+- Agree the consensus rule (proposed: 80%, with at least four matching votes) and the progression criteria.
+- Confirm the panel invitees.
+- Complete and submit the ethics application (see `ethics/README.md` for what is missing).
+- Confirm with EAS, SPAH and KLOSCAD that their test documentation may be processed by an AI tool.
+- Resolve open questions on the cards with the cohorts (listed in `delphi/README.md`), and have a second person check every card.
+- Code the EAS tests against the HCAP Prestatistical Harmonization Resource and add EAS to the mapping workbook (v0.4).
+- AI route (ChatGPT Edu or an approved API) and the models for sub-aim 2a.
+- Test the REDCap project and run the usability pilot.
+- Register the protocol on OSF before Round 1.
+- First extension: MAS data access; HELIAD open questions.
 
 **Before modelling**
 
@@ -337,6 +376,18 @@ Kept for the record. None of these is current.
 - Two raters to review everything, with the panel for hard cases.
 
 *Replaced on 24 Nov 2026* by domain classification only, using the five HCAP domains.
+
+## Five-cohort pilot (23 Nov 2026)
+
+- MYHAT, Sydney MAS, KLOSCAD, HELIAD and SPAH, selected by purposive, maximum-variation sampling.
+
+*Reduced to three cohorts on 30 Nov 2026* to limit panel burden. *MYHAT replaced by EAS on 10 Dec 2026.*
+
+## AI comparison as the main study (27 Nov 2026)
+
+- The AI's agreement with a five-expert panel would be the primary outcome, on a sample of 48 cases, with a randomised reviewer-workflow experiment.
+
+*Replaced on 30 Nov 2026* by one study with equal aims, in which the panel rates every task.
 
 ## Custodian-led mapping (3 Nov 2026)
 

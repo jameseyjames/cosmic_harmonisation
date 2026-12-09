@@ -3,7 +3,7 @@
 Methods, documentation and working files for putting cognitive test data from **COSMIC** cohorts (Cohort Studies of Memory in an International Consortium) on a common scale, using the **Harmonized Cognitive Assessment Protocol (HCAP)** as the reference framework.
 
 **Project home:** Centre for Healthy Brain Ageing (CHeBA), UNSW Sydney
-**Status (24 Nov 2026):** a feasibility study. Five pilot cohorts are selected and curated at item level; a Delphi to classify their tests into the five HCAP domains is being finalised, with an ethics application planned. No statistical harmonisation has been run yet.
+**Status (10 Dec 2026):** a feasibility study with two equal aims: an expert panel classifies every scored cognitive task in three pilot cohorts (EAS, SPAH, KLOSCAD) into the five HCAP domains, and the same descriptions are given to an AI model to test whether AI could take the first pass across COSMIC. The Round 1 questionnaire is built for REDCap and the ethics application is drafted. No statistical harmonisation has been run yet.
 
 > This repository holds metadata and methods only. It contains **no participant-level data**.
 
@@ -18,7 +18,7 @@ We follow the method HCAP used to harmonise six national studies (Gross et al., 
 ```mermaid
 flowchart LR
   A[1 Inventory<br>tests and items<br>per cohort] --> B[2 Item-level curation<br>HCAP layout and codes]
-  B --> C[3 Expert judgement<br>two raters, then<br>modified Delphi]
+  B --> C[3 Expert judgement<br>modified Delphi,<br>with AI comparison]
   C --> D[4 Cohort check<br>is our description<br>of your test correct?]
   D --> E[5 Linkage map<br>can the cohorts<br>be connected?]
   E --> F[6 Co-calibration<br>factor / IRT models<br>with anchor items]
@@ -30,7 +30,7 @@ Three principles run through all of it:
 
 1. **The unit is the test as it was given in a particular cohort**, not the test's name. Language, materials, timing and scoring all matter.
 2. **What a test measures and whether it can link cohorts are separate questions.** Two memory tests can both measure memory and still be too different to link.
-3. **Expert judgement proposes; statistics test.** Experts classify links as confident, tentative or none. Tentative links are tested for bias before they are used.
+3. **Expert judgement proposes; statistics test.** The panel classifies what each test measures; the project team proposes links (confident, tentative, none) from HCAP precedents, and tentative links are tested for bias before they are used.
 
 The full reasoning is in [`documentation/harmonisation_strategy.md`](documentation/harmonisation_strategy.md).
 
@@ -39,12 +39,12 @@ The full reasoning is in [`documentation/harmonisation_strategy.md`](documentati
 | Stage | Status |
 |---|---|
 | 1. Inventory | Done for the pilot cohorts (variable names and labels only) |
-| 2. Item-level curation | Draft v0.3: 129 rows, 104 item codes; MAS drafted from its published battery until its data arrive |
-| 3. Delphi: domain classification | Two-round Delphi agreed 24 Nov; REDCap questionnaire being revised to match; ethics application planned |
+| 2. Item-level curation | Draft v0.3 for SPAH and KLOSCAD (and the extension cohorts); EAS curated as rating cards, to be added to the workbook (v0.4) |
+| 3. Delphi: domain classification, and AI comparison | Protocol v0.3; Round 1 questionnaire (58 cards) built for REDCap; ethics application drafted for submission before Christmas |
 | 4. Cohort check | Not started |
 | 5 to 8 | Not started |
 
-**Pilot cohorts:** MYHAT (USA), Sydney MAS (Australia), KLOSCAD (South Korea), HELIAD (Greece) and SPAH (Brazil), selected on 23 Nov 2026 by purposive, maximum-variation sampling. The criteria are in the decision log.
+**Pilot cohorts:** EAS (USA), SPAH (Brazil) and KLOSCAD (South Korea), revised on 10 Dec 2026 from the five cohorts selected on 23 Nov. HELIAD supplies development cards; HELIAD, MYHAT and Sydney MAS form the first extension. The criteria and reasons are in the decision log.
 
 Decisions, their dates and what they replaced are recorded in [`Harmonisation Decision Log.Rmd`](Harmonisation%20Decision%20Log.Rmd).
 
@@ -54,15 +54,17 @@ Decisions, their dates and what they replaced are recorded in [`Harmonisation De
 |---|---|
 | `Harmonisation Decision Log.Rmd` | Dated record of every methodological decision, including strategies that were tried and dropped |
 | `documentation/harmonisation_strategy.md` | The current strategy and the evidence behind it |
-| `documentation/delphi_protocol.md` | Draft protocol for the modified Delphi: panel, questions, consensus rules |
+| `documentation/delphi_protocol.md` | Study protocol v0.3: aims, cohorts, rating cards, Delphi, AI comparison, analysis (Word version alongside) |
 | `documentation/item_mapping_conventions.md` | How items are coded in the mapping workbook |
 | `documentation/archive/` | Superseded strategy documents and meeting notes, kept for the record |
-| `curation/COSMIC_Item_Mapping_Pilot_v0.3.xlsx` | Item-level mapping of the five pilot cohorts, in HCAP's layout |
+| `curation/COSMIC_Item_Mapping_Pilot_v0.3.xlsx` | Item-level mapping (v0.3, 23 Nov) of SPAH, KLOSCAD and the extension cohorts, in HCAP's layout |
 | `curation/build_item_mapping.py` | Script that generates the workbook; mapping decisions are edited here |
-| `delphi/cards.py` | The 18 test descriptions ("reference panels") and answer options: the single source for the questionnaire |
-| `delphi/build_redcap.py` | Generates the REDCap data dictionary and the preview page |
-| `delphi/COSMIC_Delphi_R1_REDCap_DataDictionary_v2.csv` | Import file for REDCap |
-| `delphi/rater_preview.html` | What a panel member sees (download and open in a browser) |
+| `delphi/cards.py` | The 58 Round 1 rating cards: the single source for the questionnaire |
+| `delphi/build_redcap.py` | Generates the REDCap data dictionary |
+| `delphi/COSMIC_DomainMapping_Round1_DataDictionary_v1.0.csv` | Import file for REDCap |
+| `delphi/REDCAP_SETUP.md` | REDCap setup, card order, invitations and testing |
+| `delphi/archive/` | The superseded v2 questionnaire (15 Nov 2026) |
+| `ethics/` | Draft UNSW ethics application: project description, information statement, emails |
 | `cohort_tracking/Cohort review.xlsx` | Cohort review and data request tracker (last updated early Nov 2026) |
 | `presentations/` | Webinar and meeting slides |
 
@@ -71,7 +73,7 @@ Decisions, their dates and what they replaced are recorded in [`Harmonisation De
 ```bash
 pip install openpyxl
 
-# Delphi questionnaire: REDCap dictionary + preview page
+# Delphi questionnaire: REDCap data dictionary
 python delphi/build_redcap.py
 
 # Item-mapping workbook
@@ -95,4 +97,4 @@ To knit the decision log: open `Harmonisation Decision Log.Rmd` in RStudio and c
 
 ## Contact
 
-James Lian, PhD · CHeBA, UNSW Sydney · j.lian@unsw.edu.au
+Dr James Lian · CHeBA, UNSW Sydney · j.lian@unsw.edu.au
