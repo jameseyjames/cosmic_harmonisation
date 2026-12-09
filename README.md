@@ -39,7 +39,7 @@ The full reasoning is in [`documentation/harmonisation_strategy.md`](documentati
 | Stage | Status |
 |---|---|
 | 1. Inventory | Done for the pilot cohorts (variable names and labels only) |
-| 2. Item-level curation | Draft v0.4: 161 rows, 129 codes (44 HCAP) for EAS, SPAH, KLOSCAD and the extension cohorts (MYHAT, MAS, HELIAD) |
+| 2. Item-level curation | Draft v0.4: 161 rows, 130 codes (44 HCAP) for EAS, SPAH, KLOSCAD and the extension cohorts (MYHAT, MAS, HELIAD) |
 | 3. Delphi: domain classification, and AI comparison | Protocol v0.3; Round 1 questionnaire (58 cards) built for REDCap; ethics application drafted for submission before Christmas |
 | 4. Cohort check | Not started |
 | 5 to 8 | Not started |

@@ -193,7 +193,7 @@ EAS meets the 23 Nov criteria: subtest-level data, four of the five domains (ori
 - Layout and codes follow HCAP's pre-statistical resource. An item that looks equivalent to an HCAP item takes HCAP's code and is flagged as a proposed link. Other items take a COSMIC code (`c###`).
 - Linking confidence follows HCAP: 2 confident, 1 tentative, −1 the HCAP item is not in HRS-HCAP.
 - v0.3 (23 Nov 2026): five pilot cohorts, 129 rows, 104 codes, 43 of them HCAP codes. 17 codes appear in two or more cohorts.
-- v0.4 (10 Dec 2026): EAS added from its data dictionary. 161 rows, 129 codes, 44 of them HCAP codes; 21 codes appear in two or more cohorts. EAS reuses u203, u303, u309, u310, u401 and u501, and shares c531 with MYHAT and c629 with MAS.
+- v0.4 (10 Dec 2026): EAS added from its data dictionary, then the whole workbook audited against the cohort files and the HCAP resource. 161 rows, 130 codes, 44 of them HCAP codes; 21 codes appear in two or more cohorts. EAS reuses u203, u303, u309, u310, u401 and u501, and shares c531 with MYHAT and c629 with MAS.
 - Source variables for MYHAT, KLOSCAD, HELIAD and SPAH were checked against the cohort file headers; three rows remain flagged. MAS rows are drafted from the published baseline battery (Sachdev et al., 2010) until its data dictionary is available.
 
 Workbook: `curation/COSMIC_Item_Mapping_Pilot_v0.4.xlsx`.
@@ -316,7 +316,8 @@ Dates marked "approx." come from notes made after the event and should be correc
 | 10 Dec 2026 | EAS replaces MYHAT; pilot cohorts EAS, SPAH, KLOSCAD; HELIAD for development; HELIAD, MYHAT and MAS in the first extension | More informative cards, same-domain battery changes, battery shared across US centres, responsive team | <span class="st decided">Decided</span> |
 | 10 Dec 2026 | Round 1 questionnaire for REDCap: 58 cards, one per page, two block orders, participant-list invitations | Ready for testing and for the ethics submission | <span class="st done">Done</span> |
 | 10 Dec 2026 | Study protocol v0.3 and ethics drafts (project description, PISCF, emails) | Ethics submission before Christmas | <span class="st done">Done</span> (drafts) |
-| 10 Dec 2026 | Item mapping v0.4: EAS added (32 rows) and checked against the HCAP resource; EAS reuses six HCAP codes and adds 21 COSMIC-new codes | EAS is now a pilot cohort; the HCAP lookup baseline covers 27 of the 58 Delphi cards | <span class="st done">Done</span> |
+| 10 Dec 2026 | Item mapping v0.4: EAS added (32 rows) and checked against the HCAP resource; EAS reuses six HCAP codes and adds 24 COSMIC-new codes | EAS is now a pilot cohort; the HCAP lookup baseline covers 27 of the 58 Delphi cards | <span class="st done">Done</span> |
+| 10 Dec 2026 | Item mapping v0.4 audit: all source variables re-checked against the cohort files; EAS names corrected to the data-file spelling; u523 confidence set to −1 (not in HRS-HCAP); KLOSCAD MMSE-KC given its own code (c904); workbook reorganised with Start_here and Summary tabs | Only Trail Making A and B and animal fluency are shared by two or more pilot cohorts, which supports mapping at test/domain level first | <span class="st done">Done</span> |
 
 ---
 

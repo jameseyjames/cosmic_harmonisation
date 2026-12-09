@@ -306,18 +306,18 @@ Cards built from the EAS data dictionary and the v0.3 workbook (SPAH, KLOSCAD) u
 |--------|------------|-----------------------------------------------------------------|--------------------------------------------------------|----------------------------------|
 | 1      | EAS        | WAIS-R Information                                              | Infraw                                                 | Pending                          |
 | 2      | EAS        | WAIS-R Vocabulary                                               | VIQ                                                    | Pending                          |
-| 3      | EAS        | Blessed test                                                    | blessd                                                 | Pending                          |
+| 3      | EAS        | Blessed test                                                    | Blessd                                                 | Pending                          |
 | 4      | EAS        | Montreal Cognitive Assessment (MoCA) total                      | MocaScore                                              | Pending                          |
 | 5      | EAS        | Free and Cued Selective Reminding Test (FCSRT): learning trials | FCSRFree, FCSRTotal                                    | Pending                          |
-| 6      | EAS        | FCSRT: delayed trial                                            | DelFreeRecall, DelTotRecal                             | Pending                          |
-| 7      | EAS        | WAIS-R Digit Symbol                                             | Dsym120, DSym90                                        | Pending                          |
-| 8      | EAS        | WAIS-R Block Design                                             | Blockraw                                               | Pending                          |
+| 6      | EAS        | FCSRT: delayed trial                                            | FCSRFreeDelay, FCSRTotalDelay                          | Pending                          |
+| 7      | EAS        | WAIS-R Digit Symbol                                             | DSym120, DSym90                                        | Pending                          |
+| 8      | EAS        | WAIS-R Block Design                                             | BlockRaw                                               | Pending                          |
 | 9      | EAS        | Category word generation (animals, vegetables, fruits)          | Animals60Sec, Vegetables60Sec, CATTotal, fruits        | Language and fluency             |
 | 10     | EAS        | Trail Making Test, Part A                                       | TRAILA, Tr_A2                                          | Executive function and attention |
 | 11     | EAS        | Trail Making Test, Part B                                       | TRAILB, Tr_B2                                          | Executive function and attention |
-| 12     | EAS        | Boston Naming Test                                              | Bostonfree, BNTtotal                                   | Pending                          |
+| 12     | EAS        | Boston Naming Test                                              | bostonfree, BNTtotal                                   | Pending                          |
 | 13     | EAS        | Multilingual Naming Test (MINT)                                 | MintFree, MintTotal                                    | Pending                          |
-| 14     | EAS        | Letter word generation (F, S, L, A)                             | FWords60Sec, SWords60Sec, LWords60Sec, Awords, FStotal | Pending                          |
+| 14     | EAS        | Letter word generation (F, S, L, A)                             | FWords60Sec, SWords60Sec, LWords60Sec, AWords, FStotal | Pending                          |
 | 15     | EAS        | Digit Span Forward                                              | Dsfraw                                                 | Executive function and attention |
 | 16     | EAS        | Digit Span Backward                                             | Dsbraw                                                 | Executive function and attention |
 | 17     | EAS        | Number Span Forward                                             | NumSpanCorF                                            | Pending                          |
@@ -349,7 +349,7 @@ Cards built from the EAS data dictionary and the v0.3 workbook (SPAH, KLOSCAD) u
 | 43     | SPAH       | Copying two drawings                                            | u602, u605                                             | Visuospatial function            |
 | 44     | KLOSCAD    | Naming animals in one minute                                    | u501                                                   | Language and fluency             |
 | 45     | KLOSCAD    | Boston Naming Test, 15-item CERAD-K version                     | c535                                                   | (abstains)                       |
-| 46     | KLOSCAD    | MMSE-KC total                                                   | c901                                                   | (abstains)                       |
+| 46     | KLOSCAD    | MMSE-KC total                                                   | c904                                                   | (abstains)                       |
 | 47     | KLOSCAD    | CERAD-K word list: three learning trials                        | u201                                                   | Memory                           |
 | 48     | KLOSCAD    | CERAD-K constructional praxis: copying four figures             | u601                                                   | Visuospatial function            |
 | 49     | KLOSCAD    | CERAD-K word list: delayed recall                               | u210                                                   | Memory                           |
