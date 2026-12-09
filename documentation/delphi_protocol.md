@@ -75,7 +75,7 @@ We selected three cohorts to limit the burden on experts while retaining variati
 
 Together, the three cohorts cover a full neuropsychological battery, a screening instrument designed for low-literacy settings and a culturally adapted CERAD battery. Notably, SPAH shares its protocol with MYNAH and other 10/66 cohorts, so its decisions should carry forward to several cohorts in the first expansion batch.
 
-We chose EAS over MYHAT as the US cohort for four reasons. First, more of its cards require real judgement: 13 of MYHAT’s 30 cards came from the MMSE, mostly single items on which experts are likely to agree, which would inflate AI agreement while adding to panel burden. EAS instead includes general-knowledge and vocabulary subtests, processing-speed and working-memory tasks, cued recall and two screening composites. Second, its 2017 battery change replaced tests with others of the same type (Logical Memory with Craft Story, Boston Naming with the MINT, Digit Span with Number Span), which anticipates the later linking step. Third, its post-2017 tests are the US Alzheimer’s centres’ standard battery, so decisions transfer beyond COSMIC. Fourth, the EAS team is responsive, which matters for card fact checks and permissions. The costs are that EAS cards are built from scratch, it has no standalone orientation task, and its tests are not yet coded against the HCAP resource. MYHAT moves to the first extension.
+We chose EAS over MYHAT as the US cohort for four reasons. First, more of its cards require real judgement: 13 of MYHAT’s 30 cards came from the MMSE, mostly single items on which experts are likely to agree, which would inflate AI agreement while adding to panel burden. EAS instead includes general-knowledge and vocabulary subtests, processing-speed and working-memory tasks, cued recall and two screening composites. Second, its 2017 battery change replaced tests with others of the same type (Logical Memory with Craft Story, Boston Naming with the MINT, Digit Span with Number Span), which anticipates the later linking step. Third, its post-2017 tests are the US Alzheimer’s centres’ standard battery, so decisions transfer beyond COSMIC. Fourth, the EAS team is responsive, which matters for card fact checks and permissions. The costs are that EAS cards were built from scratch, it has no standalone orientation task, and only 6 of its 23 cards carry HCAP codes, which weakens the lookup baseline for EAS. MYHAT moves to the first extension.
 
 HELIAD will provide six to eight development cards for piloting the questionnaire, domain manual and AI prompt. Its battery overlaps with the evaluation cohorts (for example, Trail Making and clock drawing) but differs in language and scoring, which makes it a realistic development set. Several HELIAD variables still need clarification from the study team, so it is better suited to development than to evaluation at this stage. Sydney MAS will join HELIAD in the first extension once the MAS data dictionary is available.
 
@@ -159,7 +159,7 @@ The AI receives exactly the same card text as the experts, with the same domain 
 
 - **Brief information.** One run per card using only the test and score labels, with the same manual and output format. This tests the value of the documentation rather than of a different prompt.
 
-- **HCAP lookup baseline.** For cards whose variables carry HCAP codes, the domain HCAP assigned to those codes, mapped to the five-domain framework. Currently, 21 of the 35 SPAH and KLOSCAD cards can be mapped in this way. EAS tests will be coded against the HCAP Prestatistical Harmonization Resource before Round 1, and the lookup abstains on cards without a code.
+- **HCAP lookup baseline.** For cards whose variables carry HCAP codes, the domain HCAP assigned to those codes, mapped to the five-domain framework. 27 of the 58 cards can be mapped in this way (EAS 6, SPAH 13, KLOSCAD 8), using the codes in the item-mapping workbook v0.4; the lookup abstains on the rest.
 
 - **Sub-aim 2a: other models and settings.** Up to three further configurations, such as a higher reasoning-effort setting of the primary model and one or two alternative models available through UNSW-approved tools, each run once per card with full information.
 
@@ -300,7 +300,7 @@ For boundary cases, raters classify the score rather than the instrument, distin
 
 ## Appendix B. Provisional card register
 
-Cards built from the EAS data dictionary and the v0.3 workbook (SPAH, KLOSCAD) using the grouping rule in section 3.2. Card text is reproduced in full in the Round 1 survey document. The HCAP lookup column shows the baseline decision where all HCAP-coded variables on a card share one HCAP domain; EAS codes are pending. This appendix is for the study team and is not shown to panellists. Total: 58 cards (EAS 23, SPAH 20, KLOSCAD 15), with an HCAP lookup available for 21.
+Cards built from the EAS data dictionary and the v0.3 workbook (SPAH, KLOSCAD) using the grouping rule in section 3.2. Card text is reproduced in full in the Round 1 survey document. The HCAP lookup column shows the baseline decision where all HCAP-coded variables on a card share one HCAP domain (codes from the item-mapping workbook v0.4). This appendix is for the study team and is not shown to panellists. Total: 58 cards (EAS 23, SPAH 20, KLOSCAD 15), with an HCAP lookup available for 27.
 
 | **\#** | **Cohort** | **Card**                                                        | **Workbook codes**                                     | **HCAP lookup**                  |
 |--------|------------|-----------------------------------------------------------------|--------------------------------------------------------|----------------------------------|
@@ -312,17 +312,17 @@ Cards built from the EAS data dictionary and the v0.3 workbook (SPAH, KLOSCAD) u
 | 6      | EAS        | FCSRT: delayed trial                                            | DelFreeRecall, DelTotRecal                             | Pending                          |
 | 7      | EAS        | WAIS-R Digit Symbol                                             | Dsym120, DSym90                                        | Pending                          |
 | 8      | EAS        | WAIS-R Block Design                                             | Blockraw                                               | Pending                          |
-| 9      | EAS        | Category word generation (animals, vegetables, fruits)          | Animals60Sec, Vegetables60Sec, CATTotal, fruits        | Pending                          |
-| 10     | EAS        | Trail Making Test, Part A                                       | TRAILA, Tr_A2                                          | Pending                          |
-| 11     | EAS        | Trail Making Test, Part B                                       | TRAILB, Tr_B2                                          | Pending                          |
+| 9      | EAS        | Category word generation (animals, vegetables, fruits)          | Animals60Sec, Vegetables60Sec, CATTotal, fruits        | Language and fluency             |
+| 10     | EAS        | Trail Making Test, Part A                                       | TRAILA, Tr_A2                                          | Executive function and attention |
+| 11     | EAS        | Trail Making Test, Part B                                       | TRAILB, Tr_B2                                          | Executive function and attention |
 | 12     | EAS        | Boston Naming Test                                              | Bostonfree, BNTtotal                                   | Pending                          |
 | 13     | EAS        | Multilingual Naming Test (MINT)                                 | MintFree, MintTotal                                    | Pending                          |
 | 14     | EAS        | Letter word generation (F, S, L, A)                             | FWords60Sec, SWords60Sec, LWords60Sec, Awords, FStotal | Pending                          |
-| 15     | EAS        | Digit Span Forward                                              | Dsfraw                                                 | Pending                          |
-| 16     | EAS        | Digit Span Backward                                             | Dsbraw                                                 | Pending                          |
+| 15     | EAS        | Digit Span Forward                                              | Dsfraw                                                 | Executive function and attention |
+| 16     | EAS        | Digit Span Backward                                             | Dsbraw                                                 | Executive function and attention |
 | 17     | EAS        | Number Span Forward                                             | NumSpanCorF                                            | Pending                          |
 | 18     | EAS        | Number Span Backward                                            | NumSpanCorB                                            | Pending                          |
-| 19     | EAS        | WMS-R Logical Memory I (immediate story recall)                 | LMStoryAImm, LM                                        | Pending                          |
+| 19     | EAS        | WMS-R Logical Memory I (immediate story recall)                 | LMStoryAImm, LM                                        | Memory                           |
 | 20     | EAS        | Craft Story 21: immediate retelling                             | VerbatimI, ParaphraseI                                 | Pending                          |
 | 21     | EAS        | Craft Story 21: delayed retelling                               | VerbatimD, ParaphraseD                                 | Pending                          |
 | 22     | EAS        | Benson Complex Figure: “immediate” score                        | BensonScoreI                                           | Pending                          |

@@ -31,7 +31,7 @@ python delphi/build_redcap.py      # rebuilds the CSV from cards.py
 - Where a card describes a test’s standard procedure, it says so, and the cohort’s version is to be confirmed by the study team.
 - Anything not yet confirmed is listed on the card. Some cards are expected to attract “insufficient information”.
 - No copyrighted test content (word lists, story text or stimuli), no source variable names and no HCAP codes are shown.
-- Sources: the EAS data dictionary (COSMIC SharePoint, proj_1062/EAS) and the item-mapping workbook v0.3 (SPAH, KLOSCAD). EAS is not yet in the workbook.
+- Sources: the EAS data dictionary (COSMIC SharePoint, proj_1062/EAS) and the item-mapping workbook (SPAH, KLOSCAD; EAS added in v0.4). HCAP lookup values come from the v0.4 workbook: 27 of the 58 cards (EAS 6, SPAH 13, KLOSCAD 8).
 
 ## Before Round 1
 

@@ -152,7 +152,7 @@ The strategy changed several times between September and November 2026. Each cha
 | Stage | What happens | Status |
 |:--|:--|:-:|
 | 1. Inventory | List cognitive variables in each cohort's files (names and labels only) | <span class="st done">Done for pilot</span> |
-| 2. Item-level curation | One row per item per cohort in HCAP's layout; proposed links flagged | <span class="st done">Draft v0.3</span> |
+| 2. Item-level curation | One row per item per cohort in HCAP's layout; proposed links flagged | <span class="st done">Draft v0.4</span> |
 | 3. Delphi: domain classification, and AI comparison | Panel assigns each test to an HCAP domain over two rounds; an AI model rates the same cards | <span class="st proposed">Round 1 built; ethics drafted</span> |
 | 4. Linking decisions and cohort check | Project team proposes links from HCAP precedents; cohorts confirm test descriptions | <span class="st open">Not started</span> |
 | 5. Linkage map | Check the cohorts can be connected, per domain | <span class="st open">Not started</span> |
@@ -175,7 +175,7 @@ The strategy changed several times between September and November 2026. Each cha
 
 EAS meets the 23 Nov criteria: subtest-level data, four of the five domains (orientation appears only within screening totals), and several candidate linking items (Trail Making, animal fluency, Logical Memory, digit span).
 
-*Limitations:* with three cohorts there is no European, African, South Asian or Oceanian cohort in this round (HELIAD, MAS, MYNAH and Uganda follow); orientation items come only from SPAH; EAS is not yet in the mapping workbook or coded against HCAP.
+*Limitations:* with three cohorts there is no European, African, South Asian or Oceanian cohort in this round (HELIAD, MAS, MYNAH and Uganda follow); orientation items come only from SPAH; within the pilot, the three cohorts share only Trail Making A and B and animal fluency, so cross-cohort links rest heavily on these and on HCAP's studies.
 
 ## Principles
 
@@ -193,9 +193,10 @@ EAS meets the 23 Nov criteria: subtest-level data, four of the five domains (ori
 - Layout and codes follow HCAP's pre-statistical resource. An item that looks equivalent to an HCAP item takes HCAP's code and is flagged as a proposed link. Other items take a COSMIC code (`c###`).
 - Linking confidence follows HCAP: 2 confident, 1 tentative, −1 the HCAP item is not in HRS-HCAP.
 - v0.3 (23 Nov 2026): five pilot cohorts, 129 rows, 104 codes, 43 of them HCAP codes. 17 codes appear in two or more cohorts.
+- v0.4 (10 Dec 2026): EAS added from its data dictionary. 161 rows, 129 codes, 44 of them HCAP codes; 21 codes appear in two or more cohorts. EAS reuses u203, u303, u309, u310, u401 and u501, and shares c531 with MYHAT and c629 with MAS.
 - Source variables for MYHAT, KLOSCAD, HELIAD and SPAH were checked against the cohort file headers; three rows remain flagged. MAS rows are drafted from the published baseline battery (Sachdev et al., 2010) until its data dictionary is available.
 
-Workbook: `curation/COSMIC_Item_Mapping_Pilot_v0.3.xlsx`.
+Workbook: `curation/COSMIC_Item_Mapping_Pilot_v0.4.xlsx`.
 
 ## Expert judgement
 
@@ -315,6 +316,7 @@ Dates marked "approx." come from notes made after the event and should be correc
 | 10 Dec 2026 | EAS replaces MYHAT; pilot cohorts EAS, SPAH, KLOSCAD; HELIAD for development; HELIAD, MYHAT and MAS in the first extension | More informative cards, same-domain battery changes, battery shared across US centres, responsive team | <span class="st decided">Decided</span> |
 | 10 Dec 2026 | Round 1 questionnaire for REDCap: 58 cards, one per page, two block orders, participant-list invitations | Ready for testing and for the ethics submission | <span class="st done">Done</span> |
 | 10 Dec 2026 | Study protocol v0.3 and ethics drafts (project description, PISCF, emails) | Ethics submission before Christmas | <span class="st done">Done</span> (drafts) |
+| 10 Dec 2026 | Item mapping v0.4: EAS added (32 rows) and checked against the HCAP resource; EAS reuses six HCAP codes and adds 21 COSMIC-new codes | EAS is now a pilot cohort; the HCAP lookup baseline covers 27 of the 58 Delphi cards | <span class="st done">Done</span> |
 
 ---
 
@@ -327,7 +329,6 @@ Dates marked "approx." come from notes made after the event and should be correc
 - Complete and submit the ethics application (see `ethics/README.md` for what is missing).
 - Confirm with EAS, SPAH and KLOSCAD that their test documentation may be processed by an AI tool.
 - Resolve open questions on the cards with the cohorts (listed in `delphi/README.md`), and have a second person check every card.
-- Code the EAS tests against the HCAP Prestatistical Harmonization Resource and add EAS to the mapping workbook (v0.4).
 - AI route (ChatGPT Edu or an approved API) and the models for sub-aim 2a.
 - Test the REDCap project and run the usability pilot.
 - Register the protocol on OSF before Round 1.

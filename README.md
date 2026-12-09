@@ -39,7 +39,7 @@ The full reasoning is in [`documentation/harmonisation_strategy.md`](documentati
 | Stage | Status |
 |---|---|
 | 1. Inventory | Done for the pilot cohorts (variable names and labels only) |
-| 2. Item-level curation | Draft v0.3 for SPAH and KLOSCAD (and the extension cohorts); EAS curated as rating cards, to be added to the workbook (v0.4) |
+| 2. Item-level curation | Draft v0.4: 161 rows, 129 codes (44 HCAP) for EAS, SPAH, KLOSCAD and the extension cohorts (MYHAT, MAS, HELIAD) |
 | 3. Delphi: domain classification, and AI comparison | Protocol v0.3; Round 1 questionnaire (58 cards) built for REDCap; ethics application drafted for submission before Christmas |
 | 4. Cohort check | Not started |
 | 5 to 8 | Not started |
@@ -57,7 +57,7 @@ Decisions, their dates and what they replaced are recorded in [`Harmonisation De
 | `documentation/delphi_protocol.md` | Study protocol v0.3: aims, cohorts, rating cards, Delphi, AI comparison, analysis (Word version alongside) |
 | `documentation/item_mapping_conventions.md` | How items are coded in the mapping workbook |
 | `documentation/archive/` | Superseded strategy documents and meeting notes, kept for the record |
-| `curation/COSMIC_Item_Mapping_Pilot_v0.3.xlsx` | Item-level mapping (v0.3, 23 Nov) of SPAH, KLOSCAD and the extension cohorts, in HCAP's layout |
+| `curation/COSMIC_Item_Mapping_Pilot_v0.4.xlsx` | Item-level mapping (v0.4, 10 Dec) of the pilot and extension cohorts, in HCAP's layout |
 | `curation/build_item_mapping.py` | Script that generates the workbook; mapping decisions are edited here |
 | `delphi/cards.py` | The 58 Round 1 rating cards: the single source for the questionnaire |
 | `delphi/build_redcap.py` | Generates the REDCap data dictionary |
