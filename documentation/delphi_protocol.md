@@ -1,8 +1,8 @@
-# Expert consensus and AI-assisted mapping of cognitive tests across international ageing cohorts
+# Cognitive domain mapping across international ageing cohorts: a modified Delphi study and evaluation of AI-assisted mapping
 
-**A COSMIC feasibility study. Draft protocol v0.3, 10 December 2026**
+**A COSMIC-HCAP feasibility study. Draft protocol v0.4, 10 December 2026**
 
-*Prepared by Dr James Lian for discussion with Associate Professor Susanne Röhr and Dr Darren Lipnicki. This version replaces v0.2 (30 November 2026). Main changes: EAS replaces MYHAT, a sub-aim on AI models and settings is added, AI and experts receive identical information, and the Round 1 REDCap survey has been built. Proposals marked \[decide\] need team agreement before preregistration.*
+*Prepared by Dr James Lian for discussion with Associate Professor Susanne Röhr and Dr Darren Lipnicki. This version replaces v0.3 (10 December 2026). Main changes, made to match the ethics documents after Susanne’s review: AI agreement is interpreted against panel-level agreement among experts, and individual experts’ agreement is no longer calculated; the panel is up to 10 experts, who receive gift vouchers (USD 75 for Round 1, USD 25 for Round 2) and an invitation to co-authorship; and the title and framing place the study within the COSMIC-HCAP harmonisation project. Proposals marked \[decide\] need team agreement before preregistration.*
 
 ## Study at a glance
 
@@ -11,8 +11,8 @@
 | Aims               | Two co-primary aims: (1) expert consensus on the domain measured by every scored cognitive task in three cohorts; (2) agreement of an AI first pass with that consensus, and the expert time AI triage could save across COSMIC. Sub-aim 2a compares AI models and reasoning-effort settings.  |
 | Cohorts            | EAS (USA), SPAH (Brazil) and KLOSCAD (South Korea). HELIAD supplies development cards. HELIAD, MYHAT and Sydney MAS form the first extension.                                                                                                                                                  |
 | Rating cards       | 58 cards covering 89 rated variables (EAS 23 cards, SPAH 20, KLOSCAD 15).                                                                                                                                                                                                                      |
-| Expert panel       | Six to seven experts invited, at least five completing. Two-round modified Delphi in REDCap. Consensus requires at least 80% agreement and at least four matching votes.                                                                                                                       |
-| AI evaluation      | One primary model through UNSW ChatGPT Edu or an approved API, given exactly the same cards as the experts. Three runs with full cards, one with brief labels, and up to three further model or effort settings. Compared with the consensus, with individual experts and with an HCAP lookup. |
+| Expert panel       | Up to 10 experts, at least five completing. Two-round modified Delphi in REDCap. Consensus requires at least 80% agreement and at least four matching votes.                                                                                                                       |
+| AI evaluation      | One primary model through UNSW ChatGPT Edu or an approved API, given exactly the same cards as the experts. Three runs with full cards, one with brief labels, and up to three further model or effort settings. Compared with the consensus, against panel-level agreement among experts, and with an HCAP lookup. |
 | Outputs            | Consensus domains for the three cohorts, a projection of expert hours to map about 70 cohorts with and without AI triage, and one methods paper.                                                                                                                                               |
 | Target             | Submission by the end of June 2027.                                                                                                                                                                                                                                                            |
 
@@ -38,7 +38,7 @@ This study covers the domain-mapping step of pre-statistical harmonisation. Deci
 
 **Aim 2 (co-primary).** To evaluate whether an AI first pass reproduces expert consensus, and whether AI triage could reduce the expert workload needed to extend mapping across COSMIC.
 
-- RQ2a. How often does the AI’s first full-information decision match the expert consensus, and how does this compare with individual experts and with a simple HCAP lookup?
+- RQ2a. How often does the AI’s first full-information decision match the expert consensus, and how does this compare with agreement among the experts themselves and with a simple HCAP lookup?
 
 - RQ2b. Does detailed cohort documentation improve AI agreement or reduce unsupported claims, compared with a brief test label?
 
@@ -46,7 +46,7 @@ This study covers the domain-mapping step of pre-statistical harmonisation. Deci
 
 - RQ2c. Under a prespecified triage rule, what proportion of cards would still need expert review, how often would accepted AI decisions differ from the consensus, and how many expert hours would this imply across approximately 70 cohorts?
 
-We expect most cards to reach consensus, with disagreement concentrated at the boundary between attention and executive function, on screening items that draw on general knowledge (for example, naming the president), and on composite scores. We further expect AI agreement with the consensus to fall within the range of individual experts for single-domain tasks, but to be lower for composite and poorly documented tasks. Finally, we expect full documentation to matter most for adapted tasks. These expectations are descriptive. The study is not designed to test equivalence or superiority, and analyses by cohort and task type are exploratory.
+We expect most cards to reach consensus, with disagreement concentrated at the boundary between attention and executive function, on screening items that draw on general knowledge (for example, naming the president), and on composite scores. We further expect AI agreement with the consensus to approach the level of agreement among experts for single-domain tasks, but to be lower for composite and poorly documented tasks. Finally, we expect full documentation to matter most for adapted tasks. These expectations are descriptive. The study is not designed to test equivalence or superiority, and analyses by cohort and task type are exploratory.
 
 ### 2.1 Progression criteria \[decide\]
 
@@ -121,7 +121,7 @@ The composite option is reserved for combined scores without a dominant domain, 
 
 ### 5.1 Panel
 
-We will invite six to seven experts, with the aim that at least five complete both rounds. The panel will combine clinical neuropsychology, psychometrics and cross-cultural cognitive assessment, and we will seek familiarity with the US, Brazilian and Korean settings where possible. A panel of this size is a pragmatic choice for a feasibility study, and we will describe it as a small expert panel, reporting members’ expertise and limitations. Project team members curate and administer the study but do not vote. Adam Bentvelzen will pilot the questionnaire and will not join the panel. Panellists will be offered group authorship, or individual co-authorship where authorship criteria are met, and an honorarium if funding from an NIH-funded grant is confirmed (subject to an ethics modification). \[decide: invitees\]
+The panel will include up to 10 experts, the maximum for which compensation is budgeted, with the aim that at least five complete both rounds. The panel will combine clinical neuropsychology, psychometrics and cross-cultural cognitive assessment, and we will seek familiarity with the US, Brazilian and Korean settings where possible. A panel of this size is a pragmatic choice for a feasibility study, and we will report members’ expertise and the panel’s size as a limitation. Project team members curate and administer the study but do not vote. Adam Bentvelzen will pilot the questionnaire and will not join the panel. Panellists will receive digital gift vouchers equivalent to USD 75 for completing Round 1 and USD 25 for completing Round 2, funded by NIA award R01AG057531, and will be invited to contribute as co-authors, subject to authorship criteria. \[decide: invitees\]
 
 ### 5.2 Procedure
 
@@ -133,7 +133,7 @@ We will invite six to seven experts, with the aim that at least five complete bo
 | Round 2        | Experts re-rate only the cards that did not reach consensus in Round 1. There is no live discussion.                                                                                                                                                                                                                                                                                                                                                      |
 | Reference lock | All votes, consensus decisions and unresolved cards are frozen before any AI comparison is made.                                                                                                                                                                                                                                                                                                                                                          |
 
-Experts will be asked not to use AI tools, search for additional sources or consult one another while rating. They may flag missing facts for the study team.
+To keep judgements independent and comparable with the AI evaluation, experts will be asked not to use AI tools, consult external sources or discuss their ratings with one another. They may flag missing facts for the study team.
 
 ### 5.3 Consensus rule
 
@@ -180,7 +180,7 @@ The prompt and manual will be developed on the HELIAD development cards, alongsi
 | **Aim** | **Primary outcome**                                                                                                                                                                                                     |
 |---------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Aim 1   | Consensus coverage: cards reaching consensus within two rounds, divided by all cards, with the distribution of final decisions.                                                                                         |
-| Aim 2   | AI agreement: Run 1 full-information decisions matching the consensus, divided by cards with a consensus decision, across all seven response categories. Interpreted against individual-expert agreement (section 7.3). |
+| Aim 2   | AI agreement: Run 1 full-information decisions matching the consensus, divided by cards with a consensus decision, across all seven response categories. Interpreted against panel-level agreement among experts (section 7.3). |
 
 Unresolved cards will always be reported alongside agreement figures, so that difficult cards do not disappear from the denominator.
 
@@ -197,9 +197,9 @@ Unresolved cards will always be reported alongside agreement figures, so that di
 | Evidence fidelity                | Proportion of AI responses making a cohort-specific claim not supported by the card, rated by two assessors blind to the consensus.                            |
 | Triage                           | Cards routed to the panel, AI-accepted cards that differ from the consensus, and projected expert hours (section 7.4).                                         |
 
-### 7.3 Human benchmark
+### 7.3 Panel-level benchmark
 
-AI agreement is only interpretable against how often a single expert agrees with the rest of the panel. For each expert, we will form a leave-one-out reference from the other experts’ Round 1 ratings, defined as at least 75% of the remaining experts choosing the same decision (for example, 3 of 4). We will compare each expert’s own Round 1 rating with that reference, and compare the AI’s Run 1 decision with the same set of references. This places the AI and each expert on the same footing, using independent ratings that were not influenced by feedback. We will report the AI’s mean agreement across references alongside the range for individual experts.
+AI agreement is only interpretable against how consistently the experts agree with one another. We will therefore report Round 1 agreement among experts at the panel level: mean pairwise percentage agreement and Fleiss’ kappa across all cards, and the same figures for the cards that reach consensus. The AI’s Run 1 agreement with the consensus will be reported alongside these figures. Because the consensus is formed from the experts’ own ratings, the two are not strictly equivalent, so we will present them side by side and interpret differences descriptively. Individual experts’ agreement will not be calculated or reported. This matches the participant information, which states that the study does not assess individual panellists, and avoids comparing a named or identifiable expert with the AI.
 
 ### 7.4 Projected workload across COSMIC
 

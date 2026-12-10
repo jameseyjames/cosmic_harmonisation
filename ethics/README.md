@@ -11,10 +11,14 @@ UNSW Human Research Ethics application for the expert Delphi and the AI comparis
 
 Approval for the Round 2 survey (a subset of Round 1) is requested in the original application.
 
+## Status (10 Dec 2026)
+
+Susanne reviewed the v1.0 drafts. Revised drafts (v1.1) with her comments answered are held outside this public repository until she has approved them. Changes in v1.1: COSMIC-HCAP framing and HCAP domains; the AI evaluation described as separate from the Delphi; gift vouchers (USD 75 for Round 1, USD 25 for Round 2; up to 10 panellists; NIA award R01AG057531); co-authorship invitation; UNSW complaints contact added; 58 cards and 2–3 hours throughout; agreement analysed at the panel level only.
+
 ## Still to complete before submission
 
+- Susanne's approval of the v1.1 drafts.
 - Dr Darren Lipnicki’s role on the project.
-- NIH-funded grant title and number, and the honorarium amount (payment will be added later through a modification).
-- UNSW HREC complaints contact in the PISCF (copy from the current UNSW template).
+- Voucher provider, and whether panellists' names and emails are shared with it.
 - PDF export of the Round 1 REDCap survey (see `delphi/REDCAP_SETUP.md`).
 - Confirmation from EAS, SPAH and KLOSCAD that their test documentation may be processed by an AI tool.

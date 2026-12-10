@@ -40,7 +40,7 @@ The full reasoning is in [`documentation/harmonisation_strategy.md`](documentati
 |---|---|
 | 1. Inventory | Done for the pilot cohorts (variable names and labels only) |
 | 2. Item-level curation | Draft v0.4: 161 rows, 130 codes (44 HCAP) for EAS, SPAH, KLOSCAD and the extension cohorts (MYHAT, MAS, HELIAD) |
-| 3. Delphi: domain classification, and AI comparison | Protocol v0.3; Round 1 questionnaire (58 cards) built for REDCap; ethics application drafted for submission before Christmas |
+| 3. Delphi: domain classification, and AI comparison | Protocol v0.4; Round 1 questionnaire (58 cards) built for REDCap; ethics application drafted for submission before Christmas |
 | 4. Cohort check | Not started |
 | 5 to 8 | Not started |
 
@@ -54,7 +54,7 @@ Decisions, their dates and what they replaced are recorded in [`Harmonisation De
 |---|---|
 | `Harmonisation Decision Log.Rmd` | Dated record of every methodological decision, including strategies that were tried and dropped |
 | `documentation/harmonisation_strategy.md` | The current strategy and the evidence behind it |
-| `documentation/delphi_protocol.md` | Study protocol v0.3: aims, cohorts, rating cards, Delphi, AI comparison, analysis (Word version alongside) |
+| `documentation/delphi_protocol.md` | Study protocol v0.4: aims, cohorts, rating cards, Delphi, AI comparison, analysis (Word version alongside) |
 | `documentation/item_mapping_conventions.md` | How items are coded in the mapping workbook |
 | `documentation/archive/` | Superseded strategy documents and meeting notes, kept for the record |
 | `curation/COSMIC_Item_Mapping_Pilot_v0.4.xlsx` | Item-level mapping (v0.4, 10 Dec) of the pilot and extension cohorts, in HCAP's layout |

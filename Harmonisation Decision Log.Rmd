@@ -47,7 +47,7 @@ td, th { vertical-align: top; }
 This is the dated record of how the COSMIC cognitive harmonisation project decided to do what it is doing: each decision, the reason for it, and what it replaced. It is updated whenever a decision is made or reversed.
 
 <div class="now">
-**Where we are (10 Dec 2026).** This stage is a feasibility study with two equal aims. An expert panel will classify every scored cognitive task in three pilot cohorts (EAS, SPAH, KLOSCAD) into the five HCAP domains, and the same task descriptions will be given to an AI model to test whether AI could take on the first pass when mapping is extended across COSMIC. The Round 1 questionnaire (58 cards) is built for REDCap, protocol v0.3 is drafted, and the ethics application is drafted for submission before Christmas. Deciding which items link cohorts is a separate, later step. HRS-HCAP is the reference for the common scale.
+**Where we are (10 Dec 2026).** This stage is a feasibility study with two equal aims. An expert panel will classify every scored cognitive task in three pilot cohorts (EAS, SPAH, KLOSCAD) into the five HCAP domains, and the same task descriptions will be given to an AI model to test whether AI could take on the first pass when mapping is extended across COSMIC. The Round 1 questionnaire (58 cards) is built for REDCap, protocol v0.4 is drafted, and the ethics application is drafted for submission before Christmas. Deciding which items link cohorts is a separate, later step. HRS-HCAP is the reference for the common scale.
 </div>
 
 <p class="key">
@@ -135,10 +135,16 @@ The strategy changed several times between September and November 2026. Each cha
 <span class="why">Submit a UNSW ethics application as soon as possible, modelled on Adam Bentvelzen's Delphi application. Recruit panellists through cohort PIs and data managers. Offer co-authorship, and payment if grant funding allows. Compare AI models and reasoning-effort settings as a sub-aim. EAS data are now available and its PI is responsive. The AI receives exactly the same card text as the panel.</span>
 </div>
 
-<div class="tl current">
+<div class="tl">
 <span class="when">10 Dec 2026</span> · <span class="what">EAS replaces MYHAT; Round 1 questionnaire built</span><br>
 <span class="why">EAS gives fewer but more informative cards than MYHAT, whose cards were mostly MMSE items. Its 2017 battery change replaced tests with others of the same type, which anticipates linking. Its later tests are the US Alzheimer's centres' standard battery, and its team is responsive. Pilot: EAS, SPAH, KLOSCAD (58 cards). The Round 1 questionnaire, protocol v0.3 and ethics drafts were completed.</span><br>
 <em>Costs accepted:</em> EAS cards are built from scratch, EAS has no standalone orientation task, and its tests are not yet coded against the HCAP resource.
+</div>
+
+<div class="tl current">
+<span class="when">10 Dec 2026</span> · <span class="what">Susanne's review of the ethics documents; protocol v0.4</span><br>
+<span class="why">The study is framed within the COSMIC-HCAP harmonisation project, and the AI evaluation is described as separate from the Delphi and judged by its agreement with the expert consensus. AI agreement is now interpreted against panel-level agreement among experts, and individual experts' agreement is not calculated, because the participant information says individual panellists are not assessed. Panellists receive gift vouchers (USD 75 for Round 1, USD 25 for Round 2; up to 10 panellists; NIA award R01AG057531) and are invited to co-author.</span><br>
+<em>Cost accepted:</em> no per-expert benchmark of the kind used in the alternative annotator test.
 </div>
 
 </div>
@@ -217,15 +223,15 @@ Workbook: `curation/COSMIC_Item_Mapping_Pilot_v0.4.xlsx`.
 - Two rounds, no discussion. Round 2 shows each panellist the group's answers beside their own.
 - Every panellist rates every card (58 in Round 1). Study blocks are shown in one of two orders.
 
-**Panel.** Six to seven experts invited (neuropsychology, psychometrics, cross-cultural assessment), aiming for at least five to complete both rounds. Cohort PIs and data managers are asked to suggest names rather than forward the invitation. Panellists are offered group authorship, and an honorarium if NIH-funded grant money is confirmed (through an ethics modification). Project team members do not rate. Candidates are not listed here until they have been invited.
+**Panel.** Up to 10 experts (neuropsychology, psychometrics, cognitive ageing research, cognitive data harmonisation), aiming for at least five to complete both rounds. Cohort PIs and data managers are asked to suggest names rather than forward the invitation. Panellists receive gift vouchers worth USD 75 for Round 1 and USD 25 for Round 2, and are invited to contribute as co-authors. Project team members do not rate. Candidates are not listed here until they have been invited.
 
 **Consensus rule** <span class="st proposed">Proposed</span>: at least 80% of responding panellists choose the same main decision, with at least four matching votes. Items without consensus after Round 2 are used for global cognition only.
 
 **Linking decisions** are made separately by the project team, using HCAP's precedents in the mapping workbook and the cohorts' confirmation of how tests were given.
 
-**AI comparison** <span class="st decided">Decided</span> (co-primary aim): an approved AI tool (UNSW ChatGPT Edu or an approved API) classifies exactly the same cards, with the prompt fixed in advance. Its decisions are compared with the consensus, with each panellist's agreement with the rest of the panel, and with HCAP's existing classifications. A prespecified triage rule estimates the expert hours AI could save across about 70 cohorts. Sub-aim 2a compares models and reasoning-effort settings.
+**AI comparison** <span class="st decided">Decided</span> (co-primary aim): an approved AI tool (UNSW ChatGPT Edu or an approved API) classifies exactly the same cards, with the prompt fixed in advance. Its decisions are compared with the consensus and with HCAP's existing classifications, and interpreted against panel-level agreement among experts. Individual panellists' agreement is not calculated. A prespecified triage rule estimates the expert hours AI could save across about 70 cohorts. Sub-aim 2a compares models and reasoning-effort settings.
 
-Full protocol: `documentation/delphi_protocol.md` (v0.3, 10 Dec 2026). Questionnaire: `delphi/`. Ethics drafts: `ethics/`.
+Full protocol: `documentation/delphi_protocol.md` (v0.4, 10 Dec 2026). Questionnaire: `delphi/`. Ethics drafts: `ethics/`.
 
 ## Statistical plan
 
@@ -304,12 +310,12 @@ Dates marked "approx." come from notes made after the event and should be correc
 | 30 Nov 2026 | Reduce the pilot to three cohorts | Keeps each panellist's commitment to about three hours | <span class="st decided">Decided</span> |
 | 30 Nov 2026 | The panel rates every task in the pilot cohorts, not a sample | Gives the actual mapping and a realistic mix of easy and hard cases | <span class="st decided">Decided</span> |
 | 30 Nov 2026 | Add “multidomain composite” and “insufficient information” options and a missing-information question | Screening totals and poorly documented tasks need honest answers | <span class="st decided">Decided</span> |
-| 30 Nov 2026 | Interpret AI agreement against each panellist's agreement with the rest of the panel | Agreement figures mean little without a human comparison | <span class="st proposed">Proposed</span> |
+| 30 Nov 2026 | Interpret AI agreement against each panellist's agreement with the rest of the panel | Agreement figures mean little without a human comparison | <span class="st superseded">Superseded</span> 10 Dec |
 | 30 Nov 2026 | Prespecified AI triage rule; projection of expert hours to about 70 cohorts; progression criteria for scaling up | Turns the AI comparison into a decision about the next batch | <span class="st proposed">Proposed</span> |
 | 30 Nov 2026 | Drop the planned reviewer-workflow experiment | Two reviewers cannot support conclusions, and it adds work | <span class="st decided">Decided</span> |
 | 7 Dec 2026 | Submit a UNSW ethics application before Christmas, modelled on Adam Bentvelzen's Delphi application; CI A/Prof Susanne Röhr, co-investigator Dr James Lian | Needed for the Delphi and the AI comparison | <span class="st decided">Decided</span> |
 | 7 Dec 2026 | Recruit through cohort PIs and data managers, who suggest names rather than forward invitations | Avoids pressure on colleagues | <span class="st decided">Decided</span> |
-| 7 Dec 2026 | Offer group authorship; add an honorarium through an ethics modification if NIH-funded grant money is confirmed | Recognises panellists' time | <span class="st decided">Decided</span> |
+| 7 Dec 2026 | Offer group authorship; add an honorarium through an ethics modification if NIH-funded grant money is confirmed | Recognises panellists' time | <span class="st superseded">Superseded</span> 10 Dec |
 | 7 Dec 2026 | Sub-aim: compare AI models and reasoning-effort settings | Raised in the meeting with Susanne | <span class="st decided">Decided</span> |
 | 7 Dec 2026 | The AI receives exactly the same card text as the panel; no background papers in the primary comparison | Unequal information would confound the comparison, and papers may state earlier domain decisions | <span class="st decided">Decided</span> |
 | 7 Dec 2026 | Keep MYHAT as the US cohort | Already curated | <span class="st superseded">Superseded</span> 10 Dec |
@@ -318,6 +324,10 @@ Dates marked "approx." come from notes made after the event and should be correc
 | 10 Dec 2026 | Study protocol v0.3 and ethics drafts (project description, PISCF, emails) | Ethics submission before Christmas | <span class="st done">Done</span> (drafts) |
 | 10 Dec 2026 | Item mapping v0.4: EAS added (32 rows) and checked against the HCAP resource; EAS reuses six HCAP codes and adds 24 COSMIC-new codes | EAS is now a pilot cohort; the HCAP lookup baseline covers 27 of the 58 Delphi cards | <span class="st done">Done</span> |
 | 10 Dec 2026 | Item mapping v0.4 audit: all source variables re-checked against the cohort files; EAS names corrected to the data-file spelling; u523 confidence set to −1 (not in HRS-HCAP); KLOSCAD MMSE-KC given its own code (c904); workbook reorganised with Start_here and Summary tabs | Only Trail Making A and B and animal fluency are shared by two or more pilot cohorts, which supports mapping at test/domain level first | <span class="st done">Done</span> |
+| 10 Dec 2026 | Interpret AI agreement against panel-level agreement among experts (percentage agreement and Fleiss' kappa); individual panellists' agreement is not calculated | Consistent with the participant information, which states that individual panellists are not assessed | <span class="st decided">Decided</span> |
+| 10 Dec 2026 | Compensation: gift vouchers of USD 75 (Round 1) and USD 25 (Round 2), up to 10 panellists; panellists invited to co-author, subject to authorship criteria | Budget confirmed by Susanne; amounts kept modest for the HREC | <span class="st decided">Decided</span> |
+| 10 Dec 2026 | Cards without consensus after Round 2 are reported as unresolved; expert time saved is a descriptive estimate under the prespecified triage rule | Agreed while revising the ethics documents | <span class="st decided">Decided</span> |
+| 10 Dec 2026 | Protocol v0.4 and ethics drafts v1.1 revised after Susanne's review (COSMIC-HCAP framing, HCAP domains, AI evaluation separate from the Delphi) | Ethics submission before Christmas | <span class="st done">Done</span> (drafts) |
 
 ---
 
