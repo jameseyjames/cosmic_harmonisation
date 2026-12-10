@@ -9,8 +9,8 @@ data/raw/
 *.RData
 # Rendered output and local clutter
 *.html
-!delphi/rater_preview.html
-!delphi/preview_template.html
+!delphi/archive/v2_2026-11-15/rater_preview.html
+!delphi/archive/v2_2026-11-15/preview_template.html
 __pycache__/
 .Rhistory
 .Rproj.user/

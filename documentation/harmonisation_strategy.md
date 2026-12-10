@@ -1,6 +1,6 @@
 # Harmonisation strategy
 
-**Version of 15 Nov 2026.** This describes the current plan and the evidence it rests on. Each stage is marked **Decided**, **Proposed** or **Open**. The dated history of how we got here is in the decision log.
+**Version of 15 Nov 2026, updated 10 Dec 2026.** This describes the current plan and the evidence it rests on. Each stage is marked **Decided**, **Proposed** or **Open**. The dated history of how we got here is in the decision log.
 
 ## 1. Goal
 
@@ -39,7 +39,7 @@ This produced reliable scores for general cognition, memory, executive function,
 | Difference | Consequence | Our response |
 |---|---|---|
 | HCAP studies shared a protocol; COSMIC cohorts did not | Far fewer shared items | Build a linkage map and check the cohorts can be connected **before** promising scores (stage 5) |
-| COSMIC has about 70 cohorts | Two experts cannot cover everything, and their judgement is open to challenge | Two-rater review plus a modified Delphi with a larger, more diverse panel (stage 3) |
+| COSMIC has about 70 cohorts | Two experts cannot cover everything, and their judgement is open to challenge | A modified Delphi with a diverse panel, plus a test of whether an AI first pass can reproduce the panel's decisions and reduce expert workload at scale (stage 3) |
 | HRS-HCAP is a US study | A US-only reference suits some cohorts badly | Links between COSMIC cohorts, and to HCAP's studies in India, China, Korea, Mexico, Chile, South Africa and Kenya, count as much as links to HRS-HCAP |
 | Many cohort teams have moved on | Cohorts may not reply | Cohort input is a factual check with a deadline, not a dependency (**Decided**, 4 Nov 2026) |
 
@@ -47,7 +47,7 @@ This produced reliable scores for general cognition, memory, executive function,
 
 ### Stage 1. Inventory: Done for the pilot
 
-List every cognitive variable in each cohort's files, from names and labels only. Six pilot cohorts chosen on 4 Nov 2026 because their data are in hand and they span six regions: MYHAT, HELIAD, KLOSCAD, MYNAH, SPAH and the Uganda study.
+List every cognitive variable in each cohort's files, from names and labels only. The pilot was first set on 4 Nov 2026 and revised on 23 Nov, 30 Nov and 10 Dec. The current pilot is EAS, SPAH and KLOSCAD, with HELIAD, MYHAT and Sydney MAS in the first extension (see the decision log).
 
 ### Stage 2. Item-level curation: Draft v0.2
 
@@ -57,13 +57,13 @@ One row per item per cohort, in the layout of HCAP's pre-statistical resource (*
 - Other items get a COSMIC code. Two cohorts sharing a COSMIC code is a proposed COSMIC-to-COSMIC link.
 - Every source variable in v0.2 was checked against the cohort file headers on 13 Nov 2026.
 
-### Stage 3. Expert judgement: In preparation
+### Stage 3. Expert judgement and AI comparison: Round 1 built
 
-For each test version, experts judge the domain, what else might affect scores, and whether it can be linked to a comparison item. The link categories are HCAP's: confident, tentative, none. Details are in `delphi_protocol.md`.
+A two-round modified Delphi classifies each scored task in the pilot cohorts into the five HCAP domains, or as a multidomain composite, or as having insufficient information to decide (**Decided**, 24 and 30 Nov 2026). Linking is not asked of the panel. The same cards are given to an AI model to test whether an AI first pass could reproduce the panel's decisions and reduce expert workload across COSMIC (co-primary aim, **Decided** 30 Nov 2026). Details are in `delphi_protocol.md` (v0.3) and the questionnaire is in `delphi/`.
 
-- **Modified Delphi with a diverse panel** (**Decided**, 4 Nov 2026).
-- **Two raters first, panel for the hard cases** (**Proposed**). The six pilot cohorts alone give about 120 distinct test versions. Sending all of them to a panel is not workable, and it grows with every cohort.
-- Consensus rules are fixed before Round 1 (**Proposed**: 75% agreement, two rounds).
+- **Every panellist rates every card** (58 cards for EAS, SPAH and KLOSCAD).
+- **Consensus** (**Proposed**): at least 80% of responding panellists, with at least four matching votes; two rounds, no discussion.
+- **AI and panel see identical information** (**Decided**, 7 Dec 2026).
 
 ### Stage 4. Cohort check: Not started
 
@@ -79,7 +79,7 @@ Factor / item response models with linking items held equal across cohorts, foll
 
 ### Stage 7. Bias testing and validation: Not started
 
-- Bias tests are targeted. The expert questionnaire asks what might affect each score (schooling, translation, cultural familiarity), and those answers decide which tests are run.
+- Bias tests are targeted, chosen from known differences in how each cohort gave each test (language, translation, literacy demands, adaptation).
 - **Proposed:** adopt the thresholds in Gross et al. (2023). Items with salient bias are demoted to non-linking, not dropped.
 - Report reliability, and how much scores move when the set of anchors changes.
 
