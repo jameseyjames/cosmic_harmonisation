@@ -12,7 +12,7 @@
 | Cohorts            | EAS (USA), SPAH (Brazil) and KLOSCAD (South Korea). HELIAD supplies development cards. HELIAD, MYHAT and Sydney MAS form the first extension.                                                                                                                                                  |
 | Rating cards       | 58 cards covering 89 rated variables (EAS 23 cards, SPAH 20, KLOSCAD 15).                                                                                                                                                                                                                      |
 | Expert panel       | Up to 10 experts, at least five completing. Two-round modified Delphi in REDCap. Consensus requires at least 80% agreement and at least four matching votes.                                                                                                                       |
-| AI evaluation      | One primary model through UNSW ChatGPT Edu or an approved API, given exactly the same cards as the experts. Three runs with full cards, one with brief labels, and up to three further model or effort settings. Compared with the consensus, against panel-level agreement among experts, and with an HCAP lookup. |
+| AI evaluation      | One primary model through UNSW ChatGPT Edu, given exactly the same cards as the experts. Three runs with full cards, one with brief labels, and up to three further model or effort settings. Compared with the consensus, against panel-level agreement among experts, and with an HCAP lookup. |
 | Outputs            | Consensus domains for the three cohorts, a projection of expert hours to map about 70 cohorts with and without AI triage, and one methods paper.                                                                                                                                               |
 | Target             | Submission by the end of June 2027.                                                                                                                                                                                                                                                            |
 
@@ -147,7 +147,7 @@ At about 1.5–2 minutes per card, Round 1 should take about 100–140 minutes, 
 
 ### 6.1 Model and environment
 
-We will use one general LLM through UNSW ChatGPT Edu, or through an approved API if one is available by January 2027. An API route would provide fixed model versions and complete request logs, and would reduce the manual effort of running several hundred separate sessions. We will record the model, version, interface, settings and dates of use. Each card will be run in a new session with memory, custom instructions, browsing and connected sources disabled. \[decide: ChatGPT Edu or API\]
+We will use one general LLM through ChatGPT Edu, the enterprise ChatGPT environment that UNSW licenses for its staff and students. Conversations and data in this environment are not used to train OpenAI models. The AI receives only study materials (rating cards describing each test, domain definitions and rating questions); no panellist data or cohort participant-level data are entered. Any other AI tool would be used only if approved by UNSW and after an ethics amendment. We will record the model, version, interface, settings and dates of use. Each card will be run in a new session with memory, custom instructions, browsing and connected sources disabled.
 
 ### 6.2 Information given to the AI
 
@@ -161,7 +161,7 @@ The AI receives exactly the same card text as the experts, with the same domain 
 
 - **HCAP lookup baseline.** For cards whose variables carry HCAP codes, the domain HCAP assigned to those codes, mapped to the five-domain framework. 27 of the 58 cards can be mapped in this way (EAS 6, SPAH 13, KLOSCAD 8), using the codes in the item-mapping workbook v0.4; the lookup abstains on the rest.
 
-- **Sub-aim 2a: other models and settings.** Up to three further configurations, such as a higher reasoning-effort setting of the primary model and one or two alternative models available through UNSW-approved tools, each run once per card with full information.
+- **Sub-aim 2a: other models and settings.** Up to three further configurations, such as a higher reasoning-effort setting of the primary model and one or two alternative models available in ChatGPT Edu, each run once per card with full information.
 
 This yields 232 responses for the primary model (58 cards by four runs) and up to 174 more for sub-aim 2a. Runs will be collected in a prespecified random order within two weeks, in the same window as Round 1, and archived immediately with their exact inputs. We will not use follow-up prompts, ask the model to reconsider, or select among runs. A missing or unparseable response counts as a failure and as a mismatch, and documented service failures are retried once with the same input.
 
@@ -242,7 +242,7 @@ We estimate 120–180 hours of team time, excluding expert ratings: 35–50 hour
 
 - If a cohort’s documentation cannot support a card, the gap will be recorded as unknown rather than filled with a weaker description.
 
-- If ChatGPT Edu cannot be configured to exclude memory and prior context, we will seek an API route before running Aim 2.
+- If ChatGPT Edu cannot be configured to exclude memory and prior context, we will seek a UNSW-approved alternative, through an ethics amendment, before running Aim 2.
 
 - If a cohort’s agreements do not permit AI processing of its documentation, that cohort will contribute to Aim 1 only.
 
