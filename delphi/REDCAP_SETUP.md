@@ -3,7 +3,7 @@
 ## 1. Create the project and import the instruments
 
 1. Create a new UNSW REDCap project (purpose: Research) and enable “Use surveys in this project”.
-2. Project Setup → Data Dictionary: upload `COSMIC_DomainMapping_Round1_DataDictionary_v1.1.csv` and commit. Do not open and re-save the CSV in Excel first. This creates five instruments, in order: `consent_background`, `instructions`, `cards_eas`, `cards_spah`, `cards_kloscad`.
+2. Project Setup → Data Dictionary: upload `COSMIC_DomainMapping_Round1_DataDictionary_v1.2.csv` and commit. Do not open and re-save the CSV in Excel first. This creates five instruments, in order: `consent_background`, `instructions`, `cards_eas`, `cards_spah`, `cards_kloscad`.
 3. In the Online Designer, enable every instrument as a survey.
 
 ## 2. Survey settings
@@ -12,7 +12,11 @@
 |---|---|
 | `consent_background` | All questions on one page. Attach the PISCF (PDF) to the descriptive field `pis_intro`. Add a survey stop action on `consent` for the choice “No”, with a short thank-you message. |
 | `instructions` | All questions on one page. |
-| `cards_eas`, `cards_spah`, `cards_kloscad` | Question display: **one section per page**, so each card is its own page. Turn on Save & Return Later and allow respondents to return without a return code. Show the Previous page button. Turn off question auto-numbering. |
+| `cards_eas`, `cards_spah`, `cards_kloscad` | Question display: **one section per page**, so each card is its own page. Turn on “Display page numbers” (shows “Page x of y”). Turn on Save & Return Later and allow respondents to return without a return code. Show the Previous page button. Turn off question auto-numbering. Optionally attach the domain definitions as a one-page PDF to each block’s intro field so panellists can keep it open in another tab. |
+
+## 2a. Timestamps (time per card)
+
+Each card page has a hidden field (`…_ts`) with `@NOW-SERVER @HIDDEN-SURVEY @READONLY`. It records the server time when the page is first opened and is never overwritten, so going back does not change it. Time on a card is the gap to the next page’s timestamp; the last card in a block uses `…_end_ts`. In the analysis, treat gaps over 15 minutes as breaks (Save & Return Later) and exclude them. If the UNSW REDCap version does not support `@NOW-SERVER`, replace it with `@NOW` (browser time) in the Data Dictionary before upload. Check in the test run that these fields fill.
 
 ## 3. Card order and the survey queue
 
@@ -41,7 +45,7 @@ Records are numbered when a panellist opens the survey, so someone who opens it 
 2. Check that answering “No” to consent ends the survey, and “Yes” shows the background questions.
 3. Check the block order for each group, and that each card is its own page.
 4. On a few cards, check the conditional questions: the secondary domain appears only after one of the five domains; confidence appears after any choice except “insufficient information”; the missing-information box appears after “insufficient information” or low confidence.
-5. Check Save & Return Later, and time a full run through one block.
+5. Check Save & Return Later, and time a full run through one block. Export the test record and check that every `…_ts` field has a timestamp.
 6. Delete the test records, move to production, and download the PDF of all instruments for the ethics submission.
 
 ## 6. Fields per card
@@ -52,7 +56,8 @@ Records are numbered when a panellist opens the survey, so someone who opens it 
 | `…_main` | Main domain (seven options) | Always; required |
 | `…_sec` | Secondary domain or none | After one of the five domains; required |
 | `…_conf` | Confidence: low, moderate, high | After any choice except “insufficient information”; required |
-| `…_why` | Brief reason | Always; optional |
+| `…_ts` | Page-opened timestamp (hidden) | Always; set automatically |
+| `…_why` | Brief reason (one line) | Always; optional |
 | `…_miss` | Missing information that could change the decision | After “insufficient information” or low confidence; required (“none” accepted) |
 
 The secondary-domain question does not stop a panellist choosing the same domain as the main one; such answers are treated as “None” in the analysis.

@@ -1,6 +1,6 @@
-"""Rating cards for Round 1 of the COSMIC domain-mapping Delphi (protocol v0.3).
+"""Rating cards for Round 1 of the COSMIC domain-mapping Delphi (protocol v0.4).
 Single source of truth for REDCap, the card review document and the protocol appendix.
-Sources: EAS data dictionary (SharePoint proj_1062/EAS, accessed 8 Dec 2026); COSMIC item-mapping workbook v0.3 (SPAH, KLOSCAD).
+Sources: EAS data dictionary (SharePoint proj_1062/EAS, accessed 8 Dec 2026); COSMIC item-mapping workbook v0.4 (SPAH, KLOSCAD).
 Text shown to raters: title, era, task, score, notes, unknowns. Never shown: vars, hcap.
 Rule: describe the task and score only; never name or imply a cognitive domain in text we wrote ourselves.
 'Standard procedure' statements describe the published test and are flagged for cohort confirmation.

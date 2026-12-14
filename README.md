@@ -61,7 +61,7 @@ Decisions, their dates and what they replaced are recorded in [`Harmonisation De
 | `curation/build_item_mapping.py` | Script that generates the workbook; mapping decisions are edited here |
 | `delphi/cards.py` | The 58 Round 1 rating cards: the single source for the questionnaire |
 | `delphi/build_redcap.py` | Generates the REDCap data dictionary |
-| `delphi/COSMIC_DomainMapping_Round1_DataDictionary_v1.1.csv` | Import file for REDCap |
+| `delphi/COSMIC_DomainMapping_Round1_DataDictionary_v1.2.csv` | Import file for REDCap |
 | `delphi/REDCAP_SETUP.md` | REDCap setup, card order, invitations and testing |
 | `delphi/archive/` | The superseded v2 questionnaire (15 Nov 2026) |
 | `ethics/` | Draft UNSW ethics application: project description, information statement, emails |
