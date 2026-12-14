@@ -128,7 +128,7 @@ The panel will include up to 10 experts, the maximum for which compensation is b
 | **Stage**      | **Procedure**                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 |----------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Orientation    | Experts receive the domain manual and three worked examples drawn from the development cards.                                                                                                                                                                                                                                                                                                                                                             |
-| Round 1        | Each expert rates every card independently in REDCap, one card per page with its reference panel. Cards are grouped into three study blocks, with save-and-return access so that Round 1 can be completed over several sessions. To reduce order effects, panellists see the blocks in one of two orders (EAS, SPAH, KLOSCAD or the reverse), allocated alternately by record number. The survey has been built in REDCap (Round 1 data dictionary v1.0). |
+| Round 1        | Each expert rates every card independently in REDCap, one card per page with its reference panel. Cards are grouped into three study blocks, with save-and-return access so that Round 1 can be completed over several sessions. To reduce order effects, panellists see the blocks in one of two orders (EAS, SPAH, KLOSCAD or the reverse), allocated alternately by record number. The survey has been built in REDCap (Round 1 data dictionary v1.1). |
 | Feedback       | For each card without consensus, experts see their own answer, anonymised group counts and a balanced selection of anonymised rationales. AI outputs are never shown to experts.                                                                                                                                                                                                                                                                          |
 | Round 2        | Experts re-rate only the cards that did not reach consensus in Round 1. There is no live discussion.                                                                                                                                                                                                                                                                                                                                                      |
 | Reference lock | All votes, consensus decisions and unresolved cards are frozen before any AI comparison is made.                                                                                                                                                                                                                                                                                                                                                          |
@@ -141,7 +141,7 @@ Delphi studies most often define consensus as a prespecified percentage agreemen
 
 ### 5.4 Expert workload
 
-At about 1.5–2 minutes per card, Round 1 should take 90–120 minutes, plus 20 minutes to read the instructions. Round 2 should take 20–40 minutes if 10–20 cards remain unresolved. The total commitment is therefore about 2–3 hours per expert. We will revise these estimates after the usability pilot and, if cards take much longer than two minutes, simplify the cards rather than add sessions.
+At about 1.5–2 minutes per card, Round 1 should take about 100–140 minutes, including about 20 minutes to read the instructions and answer the background questions. Round 2 should take 20–40 minutes if 10–20 cards remain unresolved. The total commitment is therefore about 2–3 hours per expert. We will revise these estimates after the usability pilot and, if cards take much longer than two minutes, simplify the cards rather than add sessions.
 
 ## 6. Aim 2: AI first pass
 
@@ -248,7 +248,7 @@ We estimate 120–180 hours of team time, excluding expert ratings: 35–50 hour
 
 ## 12. Limitations
 
-1.  A panel of five to seven experts cannot represent every language or setting. The consensus is a reproducible reference rather than ground truth.
+1.  A panel of up to 10 experts cannot represent every language or setting. The consensus is a reproducible reference rather than ground truth.
 
 2.  Experts and the AI judge written descriptions rather than the tests themselves, so the quality of the cards limits both.
 

@@ -1,4 +1,4 @@
-# Delphi questionnaire: Round 1 (v1.0, 10 Dec 2026)
+# Delphi questionnaire: Round 1 (v1.1, 14 Dec 2026)
 
 Round 1 of the expert panel that classifies each scored cognitive task in the three pilot cohorts (EAS, SPAH, KLOSCAD) into the five HCAP domains. The same cards are given to an AI model for the comparison in Aim 2. The study design is in [`../documentation/delphi_protocol.md`](../documentation/delphi_protocol.md) (protocol v0.3).
 
@@ -6,7 +6,7 @@ Round 1 of the expert panel that classifies each scored cognitive task in the th
 |---|---|
 | `cards.py` | The 58 rating cards and three study descriptions. **Edit the questionnaire here.** It also holds, for the team only, each card's source variables and HCAP lookup value. |
 | `build_redcap.py` | Turns `cards.py` into the REDCap import file |
-| `COSMIC_DomainMapping_Round1_DataDictionary_v1.0.csv` | REDCap import file (375 fields, five instruments) |
+| `COSMIC_DomainMapping_Round1_DataDictionary_v1.1.csv` | REDCap import file (375 fields, five instruments) |
 | `REDCAP_SETUP.md` | How to set the project up in REDCap, including survey settings, card order and testing |
 | `archive/v2_2026-11-15/` | The earlier questionnaire (18 tests, six domains, linking questions), superseded on 24 Nov 2026 |
 

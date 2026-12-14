@@ -3,7 +3,7 @@
 ## 1. Create the project and import the instruments
 
 1. Create a new UNSW REDCap project (purpose: Research) and enable “Use surveys in this project”.
-2. Project Setup → Data Dictionary: upload `COSMIC_DomainMapping_Round1_DataDictionary_v1.0.csv` and commit. Do not open and re-save the CSV in Excel first. This creates five instruments, in order: `consent_background`, `instructions`, `cards_eas`, `cards_spah`, `cards_kloscad`.
+2. Project Setup → Data Dictionary: upload `COSMIC_DomainMapping_Round1_DataDictionary_v1.1.csv` and commit. Do not open and re-save the CSV in Excel first. This creates five instruments, in order: `consent_background`, `instructions`, `cards_eas`, `cards_spah`, `cards_kloscad`.
 3. In the Online Designer, enable every instrument as a survey.
 
 ## 2. Survey settings

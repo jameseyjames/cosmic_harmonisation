@@ -4,7 +4,7 @@ import csv, html, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cards import CARDS, COHORTS
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'COSMIC_DomainMapping_Round1_DataDictionary_v1.0.csv')
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'COSMIC_DomainMapping_Round1_DataDictionary_v1.1.csv')
 COLS = ["Variable / Field Name", "Form Name", "Section Header", "Field Type", "Field Label",
         "Choices, Calculations, OR Slider Labels", "Field Note", "Text Validation Type OR Show Slider Number",
         "Text Validation Min", "Text Validation Max", "Identifier?", "Branching Logic (Show field only if...)",
@@ -33,15 +33,15 @@ CONF = '1, Low | 2, Moderate | 3, High'
 F = 'consent_background'
 f('record_id', F, 'text', 'Record ID')
 f('pis_intro', F, 'descriptive',
-  '<p><b>Expert consensus and AI-assisted mapping of cognitive tests across international ageing cohorts</b></p>'
+  '<p><b>Cognitive domain mapping across international ageing cohorts: a modified Delphi study and evaluation of AI-assisted mapping</b></p>'
   '<p>Thank you for considering this study. Please read the Participant Information Statement (attached below) before you begin. '
   'It explains what the study involves, how your responses are stored and used, and how to withdraw.</p>'
   '<p>In brief: you will rate short descriptions of cognitive tests from three studies (EAS, SPAH and KLOSCAD), choosing the cognitive domain each score mainly reflects. '
-  'Round 1 takes about 90–120 minutes and can be completed over more than one session; your progress is saved. '
+  'Round 1 takes about 100–140 minutes and can be completed over more than one session; your progress is saved. '
   'Your answers are never entered into any AI tool, and no rating is ever linked to your name.</p>',
   section='Participant information and consent')
 f('consent', F, 'radio',
-  'I have read the Participant Information Statement. I understand what participation involves and agree to take part. I understand that submitting the survey indicates my consent and that I can stop at any time.',
+  'I have read the Participant Information Statement. I understand what participation involves, and I agree to take part. I understand that submitting the survey indicates my consent and that I can stop at any time.',
   choices='1, Yes, I agree to take part | 0, No, I do not wish to take part', req='y')
 f('order_group', F, 'calc', 'Order group (assigned automatically; not shown)', choices='if(mod([record_id],2)=1,1,2)',
   annot='@HIDDEN-SURVEY', note='1 = EAS, SPAH, KLOSCAD; 2 = KLOSCAD, SPAH, EAS')
@@ -80,7 +80,7 @@ f('ins_task', F, 'descriptive',
   '<li>if you choose “insufficient information” or have low confidence, say what <b>missing information</b> could change your decision.</li></ol>'
   '<p><b>Please rate independently.</b> Do not use AI tools, search for other sources, or discuss your answers with other panellists. '
   'Judge each card on its description; cards state what has not yet been confirmed by the study team.</p>'
-  '<p>You can leave and return at any time using the “Save &amp; Return Later” button. Round 1 should take about 90–120 minutes in total.</p>',
+  '<p>You can leave and return at any time using the “Save &amp; Return Later” button. Round 1 should take about 100–140 minutes in total.</p>',
   section='Instructions')
 manual = [
     ('Orientation', 'Awareness of current time, place or immediate situation. A general-knowledge question is not automatically orientation; consider what the score asks the participant to establish.'),
